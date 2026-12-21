@@ -23,8 +23,8 @@ open Module
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Countably many proper affine subspaces of a finite-dimensional space do not cover a ball: each of
-them has Haar measure zero. -/
+/-- Countably many proper affine subspaces of a finite-dimensional space do not cover a ball: each
+of them has Haar measure zero. -/
 theorem exists_dist_lt_forall_notMem [FiniteDimensional ℝ E] {κ : Type*} [Countable κ]
     (S : κ → AffineSubspace ℝ E) (hS : ∀ k, S k ≠ ⊤) (c : E) {δ : ℝ} (hδ : 0 < δ) :
     ∃ q, dist q c < δ ∧ ∀ k, q ∉ S k := by
@@ -52,11 +52,12 @@ theorem AffineSubspace.sum_smul_mem_of_sum_eq_one (S : AffineSubspace ℝ E) {ι
       sub_add_cancel]
   rw [h]
   exact S.vadd_mem_of_mem_direction
-    (Submodule.sum_mem _ fun j hj ↦ Submodule.smul_mem _ _ (S.vsub_mem_direction (hp j hj) (hp _ hj₀)))
+    (Submodule.sum_mem _ fun j hj ↦
+      Submodule.smul_mem _ _ (S.vsub_mem_direction (hp j hj) (hp _ hj₀)))
     (hp _ hj₀)
 
-/-- A nonempty affine subspace of dimension `d` and `m` points with `d + m < finrank ℝ E` do not span
-the space. -/
+/-- A nonempty affine subspace of dimension `d` and `m` points with `d + m < finrank ℝ E` do not
+span the space. -/
 private theorem AffineSubspace.sup_affineSpan_image_ne_top_of_nonempty [FiniteDimensional ℝ E]
     (L : AffineSubspace ℝ E) {ι : Type*} [DecidableEq ι] (p : ι → E) (s : Finset ι)
     (h : finrank ℝ L.direction + s.card < finrank ℝ E) {l₀ : E} (hl₀ : l₀ ∈ L) :
@@ -114,8 +115,8 @@ theorem AffineSubspace.sup_affineSpan_image_ne_top [FiniteDimensional ℝ E]
 moved by less than `δ` to points `p j` such that
 
 * at most `2n + 2` of them are affinely independent: an affine relation between them is trivial;
-* no affine combination of at most `n + 1` of them lies in the affine subspace `L`, whose dimension is
-  at most `n`.
+* no affine combination of at most `n + 1` of them lies in the affine subspace `L`, whose dimension
+  is at most `n`.
 
 The points are chosen one after the other, each outside the affine subspaces spanned by at most
 `2n + 1` of the points before it, and outside those spanned by `L` and at most `n` of them. -/

@@ -11,14 +11,15 @@ public import Mathlib.Topology.Baire.Lemmas
 /-! # Nöbeling's embedding theorem
 
 G. Nöbeling, *Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104 (1931), 71-80,
-after K. Menger (1926): a compact metric space of dimension at most `n` embeds in `ℝ^(2n+1)`, and the
-embedding can avoid countably many given affine subspaces of dimension at most `n`. The proof by the
-Baire category theorem is due to W. Hurewicz (1933): the maps of `X` into `ℝ^(2n+1)` that identify
-only points at distance less than `ε`, and those that miss one subspace, form dense open sets.
+after K. Menger (1926): a compact metric space of dimension at most `n` embeds in `ℝ^(2n+1)`, and
+the embedding can avoid countably many given affine subspaces of dimension at most `n`. The proof by
+the Baire category theorem is due to W. Hurewicz (1933): the maps of `X` into `ℝ^(2n+1)` that
+identify only points at distance less than `ε`, and those that miss one subspace, form dense open
+sets.
 
 * `HasCoveringDimensionLE.exists_dist_le_forall_notMem`: every continuous map of `X` into a normed
-  space of dimension at least `2n + 1` is approximated uniformly by maps that identify only points at
-  distance less than `ε` and miss a given affine subspace of dimension at most `n`.
+  space of dimension at least `2n + 1` is approximated uniformly by maps that identify only points
+  at distance less than `ε` and miss a given affine subspace of dimension at most `n`.
 * `HasCoveringDimensionLE.exists_isEmbedding_forall_notMem`: the embedding theorem.
 -/
 
@@ -30,8 +31,8 @@ variable {X : Type*} [MetricSpace X] [CompactSpace X]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-/-- The continuous maps of a compact metric space that identify only points at distance less than `ε`
-form an open set. -/
+/-- The continuous maps of a compact metric space that identify only points at distance less than
+`ε` form an open set. -/
 theorem ContinuousMap.isOpen_setOf_forall_dist_lt (ε : ℝ) :
     IsOpen {g : C(X, E) | ∀ x y, g x = g y → dist x y < ε} := by
   have hK : IsCompact {z : X × X | ε ≤ dist z.1 z.2} :=
@@ -48,13 +49,13 @@ theorem ContinuousMap.isOpen_setOf_forall_dist_lt (ε : ℝ) :
   exact hg' (x, y) (not_lt.1 hlt) hxy
 
 /-- The approximation step of Nöbeling's theorem. Let `X` be a compact metric space of covering
-dimension at most `n`, `f` a continuous map of `X` into a normed space of dimension at least `2n + 1`,
-and `L` an affine subspace of dimension at most `n`. Arbitrarily close to `f` there is a map that
-identifies only points at distance less than `ε` and misses `L`.
+dimension at most `n`, `f` a continuous map of `X` into a normed space of dimension at least
+`2n + 1`, and `L` an affine subspace of dimension at most `n`. Arbitrarily close to `f` there is a
+map that identifies only points at distance less than `ε` and misses `L`.
 
-The map is `∑ j, φ j • p j` for a partition of unity `φ` subordinate to a cover by small sets of which
-at most `n + 1` have a common point, and points `p j` in general position close to the values of `f`
-on these sets. -/
+The map is `∑ j, φ j • p j` for a partition of unity `φ` subordinate to a cover by small sets of
+which at most `n + 1` have a common point, and points `p j` in general position close to the values
+of `f` on these sets. -/
 theorem HasCoveringDimensionLE.exists_dist_le_forall_notMem [FiniteDimensional ℝ E] {n : ℕ}
     (h : HasCoveringDimensionLE X n) (hE : 2 * n + 1 ≤ finrank ℝ E) (L : AffineSubspace ℝ E)
     (hL : finrank ℝ L.direction ≤ n) (f : C(X, E)) {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
