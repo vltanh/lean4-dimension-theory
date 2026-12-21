@@ -5,29 +5,33 @@ public import DimensionTheory.Embedding.TernaryInterpolation
 
 /-! # Menger's universal curve
 
-The Menger sponge is the set of points of the unit cube of `ℝ³` of which, at every level `n`, at
-most one coordinate lies in the open middle thirds of level `n`, the intervals
+The Menger sponge `mengerCurve` is the set of points of the unit cube of `ℝ³` of which, at every
+level `n`, at most one coordinate lies in the open middle thirds of level `n`, the intervals
 `((3k + 1) / 3^(n+1), (3k + 2) / 3^(n+1))`.
 
-* `mengerCurve`: the sponge, in terms of `middleThirds n`.
 * `HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`: every compact metric space of covering
-  dimension at most `1` embeds in the sponge (K. Menger 1926).
+  dimension at most `1` embeds in the sponge.
 
-The proof goes through the embedding theorem of G. Nöbeling (1931): the space embeds in `ℝ³` with an
-image that misses the lines `{x | x i = r ∧ x j = s}`, `i ≠ j`, for rational `r` and `s`. An
-increasing function of one variable, applied to the three coordinates, then carries the image into
-the sponge.
+The theorem is due to K. Menger (1926), who constructs systems of neighborhoods in the given space
+and in the sponge that correspond to each other. The proof here goes through the embedding theorem
+of G. Nöbeling (1931): the space embeds in `ℝ³` with an image that misses the lines
+`{x | x i = r ∧ x j = s}`, `i ≠ j`, for rational `r` and `s`. An increasing function of one
+variable, applied to the three coordinates, then carries the image into the sponge. This is the
+route of Theorem 1.11.6 in R. Engelking's *Dimension Theory* (H. Bothe 1963), where the function is
+a limit of piecewise linear ones. Here it is constructed in
+`DimensionTheory.Embedding.TernaryInterpolation` from its values on a dense set.
+
+## References
+
+* K. Menger, *Allgemeine Räume und Cartesische Räume*, Proc. Akad. Amsterdam 29 (1926), 476-482 and
+  1125-1128.
+* G. Nöbeling, *Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104 (1931), 71-80.
+* R. Engelking, *Dimension Theory*, North-Holland, 1978, Section 1.11.
 -/
 
 @[expose] public section
 
 open Set Topology
-
-/-- The Menger sponge: the points of the unit cube of `ℝ³` of which, at every level, at most one
-coordinate lies in the open middle thirds of that level. -/
-noncomputable def mengerCurve : Set (EuclideanSpace ℝ (Fin 3)) :=
-  {x | (∀ i, x i ∈ Icc (0 : ℝ) 1) ∧
-    ∀ n, ∀ i j, i ≠ j → x i ∈ middleThirds n → x j ∉ middleThirds n}
 
 /-- A compact metric space of covering dimension at most `1` embeds in `ℝ³` so that no point of the
 image has two rational coordinates. -/

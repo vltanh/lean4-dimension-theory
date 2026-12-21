@@ -1,0 +1,337 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Topological dimension, Nöbeling's embedding theorem and Menger's universal curve, in Lean"
+  description: >-
+    Lean 4 proofs, from Mathlib alone, of classical theorems of dimension theory. The covering
+    dimension is defined by shrinkings of finite open covers, and shown to agree with Čech's
+    definition by refinements. For compact metric spaces it is at most the small inductive
+    dimension. With the Poincaré-Miranda theorem, proved by a combinatorial argument on a grid, this
+    gives the dimension of the cube and of Euclidean space.
+
+
+    Embedding theorems: for a compact metric space X of covering dimension at most n, the embeddings
+    in a normed space of dimension at least 2n+1 that avoid countably many given affine subspaces of
+    dimension at most n are dense among all continuous maps; X embeds in Nöbeling's space, the
+    points of R^(2n+1) with at most n rational coordinates; a compact metric space has covering
+    dimension at most 1 if and only if it embeds in Menger's universal curve (the Menger sponge),
+    which is compact and has dimension 1. Also: zero-dimensional second countable T0 spaces embed in
+    the Cantor space, and separable metric spaces in the Hilbert space l^2.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.GN"]
+  msc2020: ["54F45", "54C25", "54E45", "55M10"]
+
+sources:
+  - title: "Dimension Theory"
+    authors:
+      - "Ryszard Engelking"
+    id: "North-Holland Mathematical Library 19, North-Holland (1978)"
+    type: "book"
+    location: "https://doi.org/10.1016/s0924-6509(09)x7005-4"
+    relationship: "formalizes"
+    note: >-
+      Read in part (Sections 1.1-1.3, 1.6-1.8 and 1.11). Followed for the equivalence of shrinkings
+      and refinements (Proposition 1.6.9, there for normal spaces), for the embedding theorem and
+      Nöbeling's universal space (Theorems 1.11.4 and 1.11.5, by the Baire category theorem, for
+      compact spaces only), and for the Cantor space (Theorem 1.3.15). The universality of the
+      sponge takes the route of Theorem 1.11.6, with another construction of the function applied to
+      the coordinates. Also the source of the historical attributions.
+    author_endorsement: "not-contacted"
+  - title: "Zur Dimensions- und Kurventheorie"
+    authors:
+      - "Karl Menger"
+    id: "Monatshefte für Mathematik und Physik 36 (1929), 411-432"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF02307626"
+    relationship: "formalizes"
+    note: >-
+      Theorem IV (pp. 428-430): the comparison of the dimension with finite covers of a compact
+      metric space, by its argument, with the sum theorem for the covering dimension where Menger
+      uses the one for the inductive dimension; and the lower bound for the dimension of Euclidean
+      space from the Lebesgue covering theorem.
+    author_endorsement: "not-contacted"
+  - title: "Der Hilbertsche Raum als Urbild der metrischen Räume"
+    authors:
+      - "Paul Urysohn"
+    id: "Mathematische Annalen 92 (1924), 302-304"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01448012"
+    relationship: "formalizes"
+    note: >-
+      The embedding of separable metric spaces in l^2, with Urysohn's coordinates; the continuity
+      of the inverse comes from the compactness of the Hilbert cube instead of his estimate.
+    author_endorsement: "not-contacted"
+  - title: "Allgemeine Räume und Cartesische Räume, I and II"
+    authors:
+      - "Karl Menger"
+    id: "Proc. Akad. Amsterdam 29 (1926), 476-482 and 1125-1128"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      The universal curve and its universality for the one-dimensional compact metric spaces.
+      Menger constructs systems of neighborhoods in the space and in the curve that correspond to
+      each other; the proof here goes through Nöbeling's theorem.
+    author_endorsement: "not-contacted"
+  - title: "Über eine n-dimensionale Universalmenge im R_{2n+1}"
+    authors:
+      - "Georg Nöbeling"
+    id: "Mathematische Annalen 104 (1931), 71-80"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01457921"
+    relationship: "independently-proves"
+    note: >-
+      The embedding in the points of R^(2n+1) with at most n rational coordinates. Nöbeling
+      constructs a convergent sequence of maps; the proof here is by the Baire category theorem, for
+      compact spaces.
+    author_endorsement: "not-contacted"
+  - title: "Příspěvek k teorii dimense"
+    authors:
+      - "Eduard Čech"
+    id: "Časopis pro pěstování matematiky a fysiky 62 (1933), 277-291"
+    type: "paper"
+    location: "https://doi.org/10.21136/CPMF.1933.121898"
+    relationship: "background"
+    note: >-
+      The covering dimension, by refinements, and its sum theorem for countably many closed
+      subspaces of a normal space. The sum theorem here is for finitely many closed subspaces of any
+      topological space, by a shorter argument of its own.
+    author_endorsement: "not-contacted"
+  - title: >-
+      Über Abbildungen von endlichdimensionalen Räumen auf Teilmengen Cartesischer Räume
+    authors:
+      - "Witold Hurewicz"
+    id: "Sitzungsber. Preuss. Akad. Wiss., Phys.-Math. Kl. (1933), 754-768"
+    type: "paper"
+    location: "https://zbmath.org/0008.13303"
+    relationship: "background"
+    note: >-
+      The origin of the proof of the embedding theorem by the Baire category theorem, according to
+      Engelking's notes and to the review in the Jahrbuch (JFM 59.1267.04). The article itself was
+      not read.
+    author_endorsement: "not-contacted"
+  - title: >-
+      Sur la non-applicabilité de deux domaines appartenant respectivement à des espaces à n et n+p
+      dimensions
+    authors:
+      - "Henri Lebesgue"
+    id: "Mathematische Annalen 70 (1911), 166-168"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01461155"
+    relationship: "background"
+    note: >-
+      The covering theorem for the cube, with a proof that has a gap; Brouwer (1913) and Lebesgue
+      (1921) gave complete ones. The proof here is another: a partition of unity gives a map of the
+      cube to itself, and the Poincaré-Miranda theorem is applied to it.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "independent"
+    note: >-
+      Lean 4, directory PaperLib/Topology/Dimension. The covering dimension by shrinkings and by
+      refinements, sum theorems, the equality of the covering, small and large inductive dimensions
+      of separable metrizable spaces, the dimension of the cube and of Euclidean space, and the
+      embedding theorem in R^(2n+1), dense for compact and stated for separable metrizable spaces.
+      Avoided subspaces, Nöbeling's space and the Menger sponge were not seen there. (Search of 21
+      December 2026; read as text, not built. No code of it is used.)
+  - id: "https://github.com/DRMacIver/topology-by-example"
+    relationship: "independent"
+    note: >-
+      Lean 4. The covering dimension, the lower bound for cubes from a cubical Sperner lemma, the
+      embedding theorem in R^(2n+1) with the density of embeddings for separable metrizable spaces,
+      and the Menger curve: compact, connected, of covering dimension at most 1. Its universality
+      was not seen there. (Search of 21 December 2026; read as text, not built. No code of it is
+      used.)
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "independent"
+    note: >-
+      Lean 4, Erdős problem 909. The countable closed sum theorem for the small inductive dimension,
+      and the bound n for the dimension of the set of the points with at most n rational
+      coordinates. The embedding in this set was not seen there. (Search of 21 December 2026; read
+      as text, not built. No code of it is used.)
+  - id: "https://github.com/bigdegenenergy/solves"
+    relationship: "independent"
+    note: >-
+      Lean 4, file proofs/mo-13538.lean. For compact metric spaces: the comparison of the covering
+      dimension with the small inductive dimension, and a continuous injection in R^(2n+1). (Search
+      of 21 December 2026; read as text, not built. No code of it is used.)
+  - id: "https://github.com/jrh13/hol-light"
+    relationship: "independent"
+    note: >-
+      HOL Light, Multivariate/degree.ml and paths.ml. The small inductive dimension of R^n, and sum
+      and decomposition theorems for it. (Search of 21 December 2026; read as text, not run. No code
+      of it is used.)
+
+status:
+  scope: >-
+    Formalized (the theorems that Comparator checks): the covering dimension by shrinkings and by
+    refinements; its finite closed sum theorem; its comparison with the small inductive dimension of
+    a compact metric space, in one direction; the Poincaré-Miranda theorem on the cube; the covering
+    dimension of the cube and the small inductive dimension of Euclidean space; the density of the
+    embeddings of a compact metric space of covering dimension at most n that avoid countably many
+    affine subspaces, and the embedding in Nöbeling's space; the Menger sponge in ternary digits,
+    its compactness, dimension and universality; the embeddings in the Cantor space and in l^2.
+
+
+    Not formalized: the embedding theorems for separable spaces that are not compact; the converse
+    comparison, that the small inductive dimension of a compact metric space is at most its covering
+    dimension; the countable sum theorem; the dimension of Nöbeling's space; the large inductive
+    dimension; Menger's universal spaces of other dimensions; the characterization of the sponge
+    among curves (R. D. Anderson).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-opus-5-6"]
+      framework: "Claude Code 2.1.354 (VS Code extension, Claude Agent SDK)"
+      tool_setup: >-
+        The formalize-math-paper skill (https://github.com/vltanh/formalize-math-paper, version
+        4.8.1); a coordinating Claude Code session (Claude Opus 5.5 and Claude Opus 5.6) and
+        sub-agents (Claude Opus 5.6) that wrote the statements and the proofs and compared them with
+        the sources; the number of agents was not tracked for this library alone. Lean v4.37.0-rc1,
+        Mathlib v4.37.0-rc1.
+      cost:
+        wall_time: >-
+          a few hours on 21 December 2026 (git log), with other work in parallel; agent time not
+          tracked
+        spend_usd: "not tracked"
+        hardware: "local machine (20 cores, 62 GB RAM) and API"
+      prompting_notes: >-
+        Instructions: state the theorems in their general form as far as feasible, follow the
+        sources' proofs or name the argument used instead, use only Mathlib.
+  spend_usd: "not tracked"
+  notes: >-
+    The AI systems wrote the code and the documents. No person has reviewed the statements or the
+    proofs; Lean has checked the proofs.
+
+fidelity:
+  divergences: >-
+    Statements. The covering dimension is a predicate, "at most n" for a natural number n, defined
+    by shrinkings of finite covers indexed by Fin k; it is stated for every topological space, and
+    no separation axiom is part of it. The small inductive dimension is Mathlib's, with the bottom
+    element for the empty space. The embedding theorems are stated for compact metric spaces, where
+    Nöbeling and Engelking have separable ones; the density theorem has a normed space of any finite
+    dimension at least 2n+1 as target, and any countable family of affine subspaces of dimension at
+    most n. Menger states his theorem for the inductive dimension; for compact metric spaces the
+    hypothesis here, on the covering dimension, follows from his by the comparison theorem. The
+    sponge is defined by the open middle thirds of the coordinates, and a theorem of the entry says
+    that this is the set of the points whose coordinates have ternary expansions with at most one
+    digit 1 at every place.
+
+
+    Proofs that are not those of the source named with the result: the finite sum theorem (shrink
+    the cover on one closed subspace after the other); the Poincaré-Miranda theorem (a discrete
+    Stokes formula, mod 2, on a grid); the covering theorem for the cube (a partition of unity whose
+    values are vertices, the Poincaré-Miranda theorem, and null sets); the upper bound for the
+    dimension of Euclidean space (spheres and their sections by hyperplanes, where Menger has the
+    faces of intervals); the universality of the sponge (Nöbeling's theorem, then one increasing
+    function applied to the three coordinates, constructed from its values on a dense set); the
+    upper bound for the dimension of the sponge (its sections by the planes through the centers of
+    middle thirds are zero-dimensional).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 (the agent that prepared this entry)"
+  notes: >-
+    No human review. The agent that prepared this entry compared the statements and the proofs of
+    the library with the sources that it names as read; the entry itself has had no independent
+    review.
+
+alignment:
+  namespace: "TopologicalDimensionChallenge"
+  statements:
+    - source: "Čech 1933 (the definition); Engelking 1978, Proposition 1.6.9"
+      lean: "TopologicalDimensionChallenge.hasCoveringDimensionLE_iff_exists_refinement"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        In every topological space. It ties the definition used here to the usual one.
+    - source: "Čech 1933 (countable sums in normal spaces)"
+      lean: "TopologicalDimensionChallenge.hasCoveringDimensionLE_of_iUnion_isClosed"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        For finitely many closed subspaces, in every topological space.
+    - source: "Menger 1929, Theorem IV"
+      lean: "TopologicalDimensionChallenge.hasCoveringDimensionLE_of_hasSmallInductiveDimensionLT"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        The covering dimension of a compact metric space is at most its small inductive dimension.
+    - source: "the Poincaré-Miranda theorem"
+      lean: "TopologicalDimensionChallenge.exists_eq_zero_of_nonpos_of_nonneg"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        On the cube [0,1]^ι for a finite type ι, with weak inequalities on the faces.
+    - source: "Lebesgue 1911 and 1921, Brouwer 1913 (the lower bound)"
+      lean: "TopologicalDimensionChallenge.hasCoveringDimensionLE_cube_iff"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        The n-dimensional cube has covering dimension at most m if and only if n is at most m.
+    - source: "Menger 1924, Urysohn 1925 (Engelking 1978, notes to Section 1.8)"
+      lean: "TopologicalDimensionChallenge.smallInductiveDimension_euclideanSpace"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        The small inductive dimension of R^n is n.
+    - source: "Engelking 1978, Theorem 1.11.4 and the proof of Theorem 1.11.5, after Hurewicz 1933"
+      lean: "TopologicalDimensionChallenge.dense_isEmbedding_forall_notMem"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        The density of the embeddings, for compact metric spaces; that they form a G-delta set is
+        not part of the statement.
+    - source: "Nöbeling 1931; Engelking 1978, Theorem 1.11.5"
+      lean: "TopologicalDimensionChallenge.exists_isEmbedding_ncard_rational_le"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        The embedding, for compact metric spaces. The dimension of Nöbeling's space is not
+        formalized.
+    - source: "Menger 1926 (the construction of the curve)"
+      lean: "TopologicalDimensionChallenge.mem_mengerCurve_iff_exists_digits"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        It ties the definition used here to the usual one, in ternary digits.
+    - source: "Menger 1926"
+      lean: "TopologicalDimensionChallenge.isCompact_mengerCurve"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+    - source: "Menger 1926; Engelking 1978, Section 1.11"
+      lean: "TopologicalDimensionChallenge.smallInductiveDimension_mengerCurve"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+    - source: "Menger 1926; Engelking 1978, Theorems 1.11.6 and 1.11.7, for n = 1"
+      lean: >-
+        TopologicalDimensionChallenge.hasCoveringDimensionLE_one_iff_exists_isEmbedding_mengerCurve
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        For compact metric spaces, as in Menger's paper.
+    - source: "Sierpiński 1921; Engelking 1978, Theorem 1.3.15"
+      lean: "TopologicalDimensionChallenge.exists_isEmbedding_nat_bool"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+      note: >-
+        For second countable T0 spaces with a base of open and closed sets.
+    - source: "Urysohn 1924"
+      lean: "TopologicalDimensionChallenge.exists_isEmbedding_l2"
+      module: "TopologicalDimension.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Lean's Comparator and the NanoDa kernel; Palomar's validation scripts.

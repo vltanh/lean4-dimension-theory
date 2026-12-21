@@ -9,14 +9,29 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-! # The Lebesgue covering theorem
 
 * `not_hasCoveringDimensionLE_cube`: the cube `[0, 1]^(n+1)` does not have covering dimension at
-  most `n` (H. Lebesgue 1911, L. E. J. Brouwer 1913).
+  most `n`.
 
-The proof goes through the Poincaré–Miranda theorem. Cover the cube by open sets none of which meets
-two opposite faces, attach to each of them a vertex of the cube that lies on the faces it meets, and
-map the cube to itself by a partition of unity with these vertices as values. The map sends every
-face into itself, so by the Poincaré–Miranda theorem it takes every value in the open cube. If at
-most `n + 1` members of the cover had a common point, every value of the map would lie in an affine
-subspace spanned by `n + 1` vertices, and finitely many such subspaces do not cover the open cube.
+H. Lebesgue stated the theorem in 1911 with a proof that has a gap. L. E. J. Brouwer (1913) and
+Lebesgue (1921) proved it, and W. Hurewicz (1929) simplified the proof. Brouwer uses the degree of a
+map, Lebesgue and Hurewicz decompositions of the cube into intervals.
+
+The proof here is another one, not taken from a source, and goes through the Poincaré–Miranda
+theorem. Cover the cube by open sets none of which meets two opposite faces, attach to each of them
+a vertex of the cube that lies on the faces it meets, and map the cube to itself by a partition of
+unity with these vertices as values. The map sends every face into itself, so by the
+Poincaré–Miranda theorem it takes every value in the open cube. If at most `n + 1` members of the
+cover had a common point, every value of the map would lie in an affine subspace spanned by `n + 1`
+vertices, and finitely many such subspaces do not cover the open cube.
+
+## References
+
+* H. Lebesgue, *Sur la non-applicabilité de deux domaines appartenant respectivement à des espaces à
+  n et n + p dimensions*, Math. Ann. 70 (1911), 166-168.
+* L. E. J. Brouwer, *Über den natürlichen Dimensionsbegriff*, J. reine angew. Math. 142 (1913),
+  146-152.
+* H. Lebesgue, *Sur les correspondances entre les points de deux espaces*, Fund. Math. 2 (1921),
+  256-285.
+* W. Hurewicz, *Über ein topologisches Theorem*, Math. Ann. 101 (1929), 210-218.
 -/
 
 @[expose] public section
@@ -41,8 +56,8 @@ theorem exists_notMem_affineSpan {ι κ : Type*} [Fintype ι] [Finite κ] (p : �
         AffineSubspace.direction_top, finrank_top, Module.finrank_fintype_fun_eq_card] at h1
       omega
   have hnull : volume (⋃ t : {t : Finset κ // t.card ≤ Fintype.card ι},
-      (affineSpan ℝ (p '' t.1) : Set (ι → ℝ))) = 0 := by
-    exact measure_iUnion_null fun t => Measure.addHaar_affineSubspace _ _ (hspan t.1 t.2)
+      (affineSpan ℝ (p '' t.val) : Set (ι → ℝ))) = 0 := by
+    exact measure_iUnion_null fun t => Measure.addHaar_affineSubspace _ _ (hspan t.val t.property)
   have hcube : volume (Set.pi univ fun _ : ι => Ioo (0 : ℝ) 1) = 1 := by
     simp [Real.volume_pi_Ioo]
   by_contra! hc

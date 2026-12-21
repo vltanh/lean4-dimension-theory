@@ -1,6 +1,6 @@
 module
 
-public import DimensionTheory.Covering.Defs
+public import DimensionTheory.Defs
 public import DimensionTheory.Embedding.GeneralPosition
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.PartitionOfUnity
@@ -10,17 +10,29 @@ public import Mathlib.Topology.Baire.Lemmas
 
 /-! # Nöbeling's embedding theorem
 
-G. Nöbeling, *Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104 (1931), 71-80,
-after K. Menger (1926): a compact metric space of dimension at most `n` embeds in `ℝ^(2n+1)`, and
-the embedding can avoid countably many given affine subspaces of dimension at most `n`. The proof by
-the Baire category theorem is due to W. Hurewicz (1933): the maps of `X` into `ℝ^(2n+1)` that
-identify only points at distance less than `ε`, and those that miss one subspace, form dense open
-sets.
+A compact metric space of dimension at most `n` embeds in `ℝ^(2n+1)`, and the embedding can avoid
+countably many given affine subspaces of dimension at most `n`.
 
 * `HasCoveringDimensionLE.exists_dist_le_forall_notMem`: every continuous map of `X` into a normed
   space of dimension at least `2n + 1` is approximated uniformly by maps that identify only points
   at distance less than `ε` and miss a given affine subspace of dimension at most `n`.
+* `HasCoveringDimensionLE.dense_isEmbedding_forall_notMem`: the embeddings that avoid the given
+  subspaces are dense in the space of continuous maps.
 * `HasCoveringDimensionLE.exists_isEmbedding_forall_notMem`: the embedding theorem.
+
+K. Menger (1926) stated the theorem without the subspaces and proved it for `n = 1`. G. Nöbeling
+(1931) proved it, with the subspaces, by a sequence of maps that converges to an embedding. The
+proof here, by the Baire category theorem, is due to W. Hurewicz (1933) and is the one of Theorems
+1.11.4 and 1.11.5 in R. Engelking's *Dimension Theory*: the maps of `X` into `ℝ^(2n+1)` that
+identify only points at distance less than `ε`, and those that miss one subspace, form dense open
+sets.
+
+## References
+
+* G. Nöbeling, *Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104 (1931), 71-80.
+* W. Hurewicz, *Über Abbildungen von endlichdimensionalen Räumen auf Teilmengen Cartesischer Räume*,
+  Sitzungsber. Preuss. Akad. Wiss., Phys.-Math. Kl. (1933), 754-768.
+* R. Engelking, *Dimension Theory*, North-Holland, 1978, Section 1.11.
 -/
 
 @[expose] public section
@@ -67,7 +79,7 @@ theorem HasCoveringDimensionLE.exists_dist_le_forall_notMem [FiniteDimensional �
   obtain ⟨t, -, ht, hcov⟩ := finite_cover_balls_of_compact (isCompact_univ (X := X))
     (lt_min hη (half_pos hε))
   let e := ht.toFinset.equivFin.symm
-  let c : Fin ht.toFinset.card → X := fun j ↦ (e j).1
+  let c : Fin ht.toFinset.card → X := fun j ↦ (e j).val
   have hcovc : ⋃ j, Metric.ball (c j) (min η (ε / 2)) = Set.univ := by
     refine Set.eq_univ_of_forall fun x ↦ ?_
     obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (hcov (Set.mem_univ x))
@@ -146,15 +158,16 @@ theorem HasCoveringDimensionLE.exists_dist_le_forall_notMem [FiniteDimensional �
       rw [this]
       exact hx
 
-/-- **Nöbeling's embedding theorem.** A compact metric space of covering dimension at most `n` has a
-topological embedding into `ℝ^(2n+1)` whose image misses each of countably many given affine
-subspaces of dimension at most `n`. -/
-theorem HasCoveringDimensionLE.exists_isEmbedding_forall_notMem {X : Type*} [MetricSpace X]
-    [CompactSpace X] {n : ℕ} (h : HasCoveringDimensionLE X n)
-    (L : ℕ → AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 * n + 1))))
-    (hL : ∀ i, Module.finrank ℝ (L i).direction ≤ n) :
-    ∃ f : X → EuclideanSpace ℝ (Fin (2 * n + 1)), IsEmbedding f ∧ ∀ i x, f x ∉ L i := by
-  let G : ℕ → Set C(X, EuclideanSpace ℝ (Fin (2 * n + 1))) := fun i ↦
+/-- **The embeddings are dense.** Let `X` be a compact metric space of covering dimension at most
+`n`, and let countably many affine subspaces of dimension at most `n` be given in a normed space of
+dimension at least `2n + 1`. The topological embeddings of `X` whose image misses all of them are
+dense in the space of continuous maps, for uniform convergence. -/
+theorem HasCoveringDimensionLE.dense_isEmbedding_forall_notMem [FiniteDimensional ℝ E] {n : ℕ}
+    (h : HasCoveringDimensionLE X n) (hE : 2 * n + 1 ≤ finrank ℝ E) (L : ℕ → AffineSubspace ℝ E)
+    (hL : ∀ i, finrank ℝ (L i).direction ≤ n) :
+    Dense {f : C(X, E) | IsEmbedding f ∧ ∀ i x, f x ∉ L i} := by
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let G : ℕ → Set C(X, E) := fun i ↦
     {g | ∀ x y, g x = g y → dist x y < 1 / ((i : ℝ) + 1)} ∩ {g | Set.MapsTo g Set.univ (L i)ᶜ}
   have hGo : ∀ i, IsOpen (G i) := fun i ↦
     (ContinuousMap.isOpen_setOf_forall_dist_lt _).inter
@@ -162,16 +175,26 @@ theorem HasCoveringDimensionLE.exists_isEmbedding_forall_notMem {X : Type*} [Met
         (AffineSubspace.isClosed_of_finiteDimensional (L i)).isOpen_compl)
   have hGd : ∀ i, Dense (G i) := fun i ↦ by
     refine Metric.dense_iff.2 fun f r hr ↦ ?_
-    obtain ⟨g, hg, hg₁, hg₂⟩ := h.exists_dist_le_forall_notMem
-      (by rw [finrank_euclideanSpace_fin]) (L i) (hL i) f
+    obtain ⟨g, hg, hg₁, hg₂⟩ := h.exists_dist_le_forall_notMem hE (L i) (hL i) f
       (Nat.one_div_pos_of_nat (α := ℝ) (n := i)) (half_pos hr)
     refine ⟨g, ?_, hg₁, fun x _ ↦ hg₂ x⟩
     rw [Metric.mem_ball, dist_comm]
     exact hg.trans_lt (half_lt_self hr)
-  obtain ⟨f, hf⟩ := (dense_iInter_of_isOpen_nat hGo hGd).nonempty
+  refine (dense_iInter_of_isOpen_nat hGo hGd).mono fun f hf ↦ ?_
   rw [Set.mem_iInter] at hf
   have hinj : Function.Injective f := fun x y hxy ↦ by
     by_contra hne
     obtain ⟨i, hi⟩ := exists_nat_one_div_lt (dist_pos.2 hne)
     exact lt_asymm hi ((hf i).1 x y hxy)
-  exact ⟨f, (f.continuous.isClosedEmbedding hinj).isEmbedding, fun i x ↦ (hf i).2 (Set.mem_univ x)⟩
+  exact ⟨(f.continuous.isClosedEmbedding hinj).isEmbedding, fun i x ↦ (hf i).2 (Set.mem_univ x)⟩
+
+/-- **Nöbeling's embedding theorem.** A compact metric space of covering dimension at most `n` has a
+topological embedding into `ℝ^(2n+1)` whose image misses each of countably many given affine
+subspaces of dimension at most `n`. -/
+theorem HasCoveringDimensionLE.exists_isEmbedding_forall_notMem {X : Type*} [MetricSpace X]
+    [CompactSpace X] {n : ℕ} (h : HasCoveringDimensionLE X n)
+    (L : ℕ → AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 * n + 1))))
+    (hL : ∀ i, Module.finrank ℝ (L i).direction ≤ n) :
+    ∃ f : X → EuclideanSpace ℝ (Fin (2 * n + 1)), IsEmbedding f ∧ ∀ i x, f x ∉ L i :=
+  let ⟨f, hf⟩ := (h.dense_isEmbedding_forall_notMem finrank_euclideanSpace_fin.ge L hL).nonempty
+  ⟨f, hf⟩

@@ -1,14 +1,19 @@
 module
 
-public import DimensionTheory.Covering.Defs
 public import DimensionTheory.Covering.Inductive
+public import DimensionTheory.Covering.Refinement
+public import DimensionTheory.Defs
 public import DimensionTheory.Embedding.GeneralPosition
 public import DimensionTheory.Embedding.HilbertCube
 public import DimensionTheory.Embedding.MengerSponge
 public import DimensionTheory.Embedding.Nobeling
+public import DimensionTheory.Embedding.NobelingSpace
 public import DimensionTheory.Embedding.TernaryInterpolation
 public import DimensionTheory.Euclidean.Dimension
 public import DimensionTheory.Euclidean.Lebesgue
 public import DimensionTheory.Euclidean.PoincareMiranda
+public import DimensionTheory.Sponge.Digits
+public import DimensionTheory.Sponge.Dimension
+public import DimensionTheory.Sponge.Universal
 public import DimensionTheory.ZeroDimensional.Basic
 public import DimensionTheory.ZeroDimensional.Cantor

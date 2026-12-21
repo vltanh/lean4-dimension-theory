@@ -1,0 +1,23 @@
+{
+  "challenge_module": "TopologicalDimension.Challenge",
+  "solution_module": "TopologicalDimension.Solution",
+  "theorem_names": [
+    "TopologicalDimensionChallenge.hasCoveringDimensionLE_iff_exists_refinement",
+    "TopologicalDimensionChallenge.hasCoveringDimensionLE_of_iUnion_isClosed",
+    "TopologicalDimensionChallenge.hasCoveringDimensionLE_of_hasSmallInductiveDimensionLT",
+    "TopologicalDimensionChallenge.exists_eq_zero_of_nonpos_of_nonneg",
+    "TopologicalDimensionChallenge.hasCoveringDimensionLE_cube_iff",
+    "TopologicalDimensionChallenge.smallInductiveDimension_euclideanSpace",
+    "TopologicalDimensionChallenge.dense_isEmbedding_forall_notMem",
+    "TopologicalDimensionChallenge.exists_isEmbedding_ncard_rational_le",
+    "TopologicalDimensionChallenge.mem_mengerCurve_iff_exists_digits",
+    "TopologicalDimensionChallenge.isCompact_mengerCurve",
+    "TopologicalDimensionChallenge.smallInductiveDimension_mengerCurve",
+    "TopologicalDimensionChallenge.hasCoveringDimensionLE_one_iff_exists_isEmbedding_mengerCurve",
+    "TopologicalDimensionChallenge.exists_isEmbedding_nat_bool",
+    "TopologicalDimensionChallenge.exists_isEmbedding_l2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

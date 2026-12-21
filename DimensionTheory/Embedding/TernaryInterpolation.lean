@@ -1,5 +1,6 @@
 module
 
+public import DimensionTheory.Defs
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Data.Int.Interval
@@ -8,10 +9,9 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 /-! # Increasing functions with prescribed middle thirds
 
 An increasing homeomorphism of an interval onto `[0, 1]` can be chosen so that the preimages of the
-open middle thirds of every level are as small as one likes and lie close to points of a given dense
-set.
+open middle thirds (`middleThirds`) of every level are as small as one likes and lie close to points
+of a given dense set.
 
-* `middleThirds n`: the open middle thirds of level `n` of the interval `[0, 1]`.
 * `exists_strictMono_continuous_extension`: an order isomorphism between two dense families of reals
   extends to a strictly increasing continuous function.
 * `exists_strictMono_continuous_middleThirds`: for `A < B`, a dense set `D` and a positive number
@@ -23,11 +23,6 @@ set.
 @[expose] public section
 
 open Set
-
-/-- The open middle thirds of level `n`: the intervals `((3k+1)/3^(n+1), (3k+2)/3^(n+1))`,
-`0 ≤ k < 3^n`. -/
-noncomputable def middleThirds (n : ℕ) : Set ℝ :=
-  ⋃ k : Fin (3 ^ n), Ioo ((3 * (k : ℕ) + 1 : ℝ) / 3 ^ (n + 1)) ((3 * (k : ℕ) + 2 : ℝ) / 3 ^ (n + 1))
 
 /-- An order isomorphism `α p ↦ β p` between two dense families of real numbers extends to a
 strictly increasing continuous function, namely `t ↦ sup {β p | α p ≤ t}`. -/
@@ -236,7 +231,7 @@ theorem exists_strictMono_continuous_middleThirds {A B : ℝ} (hAB : A < B) {D :
   · obtain ⟨F, hFD, hF⟩ := hr₄ (3 ^ n) (a n) (hmono n)
     refine ⟨F, hFD, fun t ht ↦ ?_⟩
     obtain ⟨k, hk₁, hk₂⟩ := mem_iUnion.1 ht
-    obtain ⟨d, hd, hdt⟩ := hF (k : ℕ) (Int.natCast_nonneg _) (by exact_mod_cast k.2)
+    obtain ⟨d, hd, hdt⟩ := hF (k : ℕ) (Int.natCast_nonneg _) (by exact_mod_cast k.isLt)
     refine ⟨d, hd, hdt t ⟨?_, ?_⟩⟩
     · rw [← has, ← hh.lt_iff_lt]
       refine (hhv (n + 1, 3 * ((k : ℕ) : ℤ) + 1)).trans_lt ?_
