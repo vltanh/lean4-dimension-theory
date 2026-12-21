@@ -152,10 +152,10 @@ related_formalizations:
   - id: "https://github.com/plby/lean-proofs"
     relationship: "independent"
     note: >-
-      Lean 4, Erdős problem 909. The small inductive dimension: the countable closed sum theorem,
-      lower bounds for Euclidean space, and the bound n for the dimension of the points with at most
-      n rational coordinates. The embedding in this set was not seen there. (Search of 21 December
-      2026; read as text, not built. No code of it is used.)
+      Lean 4, Erdős problem 909. The countable closed sum theorem for the small inductive dimension,
+      and the bound n for the dimension of the set of the points with at most n rational
+      coordinates. The embedding in this set was not seen there. (Search of 21 December 2026; read
+      as text, not built. No code of it is used.)
   - id: "https://github.com/bigdegenenergy/solves"
     relationship: "independent"
     note: >-
