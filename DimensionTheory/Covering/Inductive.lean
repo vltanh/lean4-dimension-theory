@@ -9,7 +9,8 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 * `HasCoveringDimensionLE.of_isClosed`: the covering dimension of a closed subspace is at most that
   of the space.
 * `HasCoveringDimensionLE.of_iUnion_isClosed`: the finite sum theorem: a space that is the union of
-  finitely many closed subspaces of covering dimension at most `n` has covering dimension at most `n`.
+  finitely many closed subspaces of covering dimension at most `n` has covering dimension at most
+  `n`.
 * `HasSmallInductiveDimensionLT.hasCoveringDimensionLE`: the covering dimension of a compact metric
   space is at most its small inductive dimension.
 

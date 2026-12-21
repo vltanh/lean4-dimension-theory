@@ -1,11 +1,11 @@
 module
 
-public import Mathlib.Algebra.CharP.Two
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.CharP.Two
 public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.UniformSpace.HeineCantor
@@ -16,16 +16,16 @@ public import Mathlib.Topology.UnitInterval
 A continuous map `f` from the cube `[0, 1]^ι` to `ℝ^ι` whose coordinate `f j` is nonpositive on the
 face `x j = 0` and nonnegative on the face `x j = 1` has a zero (H. Poincaré 1883, C. Miranda 1940).
 
-The proof is combinatorial. Every point of the grid `{0, …, m}^ι` carries, for every `j`, a label mod
-`2`, which is `0` on the face `x j = 0` and `1` on the face `x j = m`. For every cell of the grid,
-take the sum over the monotone edge paths of the cell of the product of the jumps of the labels along
-the path, the first label along the first edge, the second along the second one, and so on (the cup
-product of the coboundaries of the labels). The discrete Stokes formula and induction on the
-dimension show that these numbers add up to `1`, so that all labels jump in some cell. Uniform
+The proof is combinatorial. Every point of the grid `{0, …, m}^ι` carries, for every `j`, a label
+mod `2`, which is `0` on the face `x j = 0` and `1` on the face `x j = m`. For every cell of the
+grid, take the sum over the monotone edge paths of the cell of the product of the jumps of the
+labels along the path, the first label along the first edge, the second along the second one, and so
+on (the cup product of the coboundaries of the labels). The discrete Stokes formula and induction on
+the dimension show that these numbers add up to `1`, so that all labels jump in some cell. Uniform
 continuity and compactness then give a zero.
 
-* `PoincareMiranda.exists_cell`: the discrete theorem: in some cell of the grid every label takes both
-  values.
+* `PoincareMiranda.exists_cell`: the discrete theorem: in some cell of the grid every label takes
+  both values.
 * `exists_eq_zero_of_nonpos_of_nonneg`: the Poincaré–Miranda theorem.
 
 ## References
@@ -165,7 +165,8 @@ theorem exists_jump {l : List ι} {J : Finset ι} {x : ι → ℕ} (h : pathSum 
       · intro h'
         rw [h', CharTwo.add_self_eq_zero, zero_mul] at ha
         exact ha rfl
-    · obtain ⟨u, v, hu, hv, huv⟩ := ih (right_ne_zero_of_mul ha) ((List.mem_cons.1 hj).resolve_left hk)
+    · obtain ⟨u, v, hu, hv, huv⟩ :=
+        ih (right_ne_zero_of_mul ha) ((List.mem_cons.1 hj).resolve_left hk)
       have aux : ∀ w : ι → ℕ, (∀ i, (x + Pi.single a 1 : ι → ℕ) i ≤ w i ∧
           w i ≤ (x + Pi.single a 1 : ι → ℕ) i + if i ∈ J.erase a then 1 else 0) →
           ∀ i, x i ≤ w i ∧ w i ≤ x i + if i ∈ J then 1 else 0 := by
@@ -174,7 +175,8 @@ theorem exists_jump {l : List ι} {J : Finset ι} {x : ι → ℕ} (h : pathSum 
         rw [hstep] at this
         by_cases hi : i = a
         · subst hi
-          simp only [haJ, mem_erase, ne_eq, not_true_eq_false, false_and, ite_true, ite_false] at this ⊢
+          simp only [haJ, mem_erase, ne_eq, not_true_eq_false, false_and, ite_true,
+            ite_false] at this ⊢
           omega
         · simp only [hi, mem_erase, ne_eq, not_false_eq_true, true_and, ite_false] at this ⊢
           omega
@@ -319,7 +321,8 @@ theorem dist_gridPoint_le {m : ℕ} {x u : ι → ℕ}
     (hu : ∀ i, x i ≤ u i ∧ u i ≤ x i + 1) : dist (gridPoint m x) (gridPoint m u) ≤ 1 / m := by
   rw [dist_pi_le_iff (by positivity)]
   intro i
-  have h := (LipschitzWith.projIcc (zero_le_one (α := ℝ))).dist_le_mul ((x i : ℝ) / m) ((u i : ℝ) / m)
+  have h := (LipschitzWith.projIcc (zero_le_one (α := ℝ))).dist_le_mul
+    ((x i : ℝ) / m) ((u i : ℝ) / m)
   refine h.trans ?_
   have h1 : (x i : ℝ) ≤ u i := by exact_mod_cast (hu i).1
   have h2 : (u i : ℝ) ≤ x i + 1 := by exact_mod_cast (hu i).2
