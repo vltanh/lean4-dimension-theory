@@ -7,9 +7,12 @@ public import DimensionTheory.Embedding.GeneralPosition
 public import DimensionTheory.Embedding.HilbertCube
 public import DimensionTheory.Embedding.MengerSponge
 public import DimensionTheory.Embedding.Nobeling
+public import DimensionTheory.Embedding.NobelingSpace
 public import DimensionTheory.Embedding.TernaryInterpolation
 public import DimensionTheory.Euclidean.Dimension
 public import DimensionTheory.Euclidean.Lebesgue
 public import DimensionTheory.Euclidean.PoincareMiranda
+public import DimensionTheory.Sponge.Digits
+public import DimensionTheory.Sponge.Dimension
 public import DimensionTheory.ZeroDimensional.Basic
 public import DimensionTheory.ZeroDimensional.Cantor
