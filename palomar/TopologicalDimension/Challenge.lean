@@ -31,7 +31,8 @@ spaces. Sources:
 
 * `HasCoveringDimensionLE X n`: every finite open cover `U_1, …, U_k` of the topological space `X`
   has an open shrinking `V_i ⊆ U_i` that still covers `X` and in which any `n + 2` members with
-  distinct indices have empty intersection. No separation axiom is assumed.
+  distinct indices have empty intersection. No separation axiom is assumed. The empty space
+  satisfies it for every `n`; its dimension `-1` is not expressed.
   `hasCoveringDimensionLE_iff_exists_refinement` says that this is the definition by refinements.
 * `smallInductiveDimension X` and `ZeroDimensionalSpace X` (a base of sets that are open and closed)
   are Mathlib's; the dimension of the empty space is `⊥`, and `HasSmallInductiveDimensionLT X (n+1)`
@@ -53,8 +54,9 @@ spaces. Sources:
   the definitions of the covering dimension by shrinkings and by refinements agree.
 * `hasCoveringDimensionLE_of_iUnion_isClosed`: the sum theorem for finitely many closed subspaces,
   in any topological space ([Č] proves it for countably many in a normal space).
-* `hasCoveringDimensionLE_of_hasSmallInductiveDimensionLT` ([M2, Theorem IV]): the covering
-  dimension of a compact metric space is at most its small inductive dimension.
+* `hasCoveringDimensionLE_of_hasSmallInductiveDimensionLT` ([M2, pp. 428-430], in the proof of
+  Theorem IV, for compact subsets of `ℝⁿ`): the covering dimension of a compact metric space is at
+  most its small inductive dimension.
 * `exists_eq_zero_of_nonpos_of_nonneg`: the Poincaré–Miranda theorem on the cube.
 * `hasCoveringDimensionLE_cube_iff`, `smallInductiveDimension_euclideanSpace`: the `n`-dimensional
   cube has covering dimension `n`, a theorem that goes back to H. Lebesgue and L. E. J. Brouwer, and

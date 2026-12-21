@@ -52,10 +52,11 @@ sources:
     location: "https://doi.org/10.1007/BF02307626"
     relationship: "formalizes"
     note: >-
-      Theorem IV (pp. 428-430): the comparison of the dimension with finite covers of a compact
-      metric space, by its argument, with the sum theorem for the covering dimension where Menger
-      uses the one for the inductive dimension; and the lower bound for the dimension of Euclidean
-      space from the Lebesgue covering theorem.
+      Pages 428-430, the proof of Theorem IV (the dimension of R^n is n): the theorem on finite
+      covers of compact sets of dimension at most n, there for subsets of R^n, by its argument, with
+      the sum theorem for the covering dimension where Menger uses the one for the inductive
+      dimension; and the lower bound for the dimension of Euclidean space from the Lebesgue covering
+      theorem.
     author_endorsement: "not-contacted"
   - title: "Der Hilbertsche Raum als Urbild der metrischen Räume"
     authors:
@@ -165,8 +166,9 @@ related_formalizations:
   - id: "https://github.com/jrh13/hol-light"
     relationship: "independent"
     note: >-
-      HOL Light, Multivariate/degree.ml and paths.ml. The small inductive dimension of R^n, and sum
-      and decomposition theorems for it. (Search of 21 December 2026; read as text, not run. No code
+      HOL Light, Multivariate/degree.ml and paths.ml. The small inductive dimension of R^n, sum and
+      decomposition theorems for it, and the dimension n of the set of the points of R^N with at
+      most n rational coordinates (DIMENSION_ATMOST_RATIONAL_COORDINATES). (Search of 21 December 2026; read as text, not run. No code
       of it is used.)
 
 status:
@@ -196,7 +198,7 @@ automation:
       framework: "Claude Code 2.1.354 (VS Code extension, Claude Agent SDK)"
       tool_setup: >-
         The formalize-math-paper skill (https://github.com/vltanh/formalize-math-paper, version
-        4.8.1); a coordinating Claude Code session (Claude Opus 5.5 and Claude Opus 5.6) and
+        4.8.1, commit 768ec76); a coordinating Claude Code session (Claude Opus 5.5 and Claude Opus 5.6) and
         sub-agents (Claude Opus 5.6) that wrote the statements and the proofs and compared them with
         the sources; the number of agents was not tracked for this library alone. Lean v4.37.0-rc1,
         Mathlib v4.37.0-rc1.
@@ -205,7 +207,7 @@ automation:
           a few hours on 21 December 2026 (git log), with other work in parallel; agent time not
           tracked
         spend_usd: "not tracked"
-        hardware: "local machine (20 cores, 62 GB RAM) and API"
+        hardware: "local machine (32 threads, 62 GB RAM) and API"
       prompting_notes: >-
         Instructions: state the theorems in their general form as far as feasible, follow the
         sources' proofs or name the argument used instead, use only Mathlib.
@@ -243,10 +245,12 @@ review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Opus 5.6 (the agent that prepared this entry)"
+    - "Claude Opus 5.6 (another agent: statements, attributions and metadata against the sources)"
   notes: >-
-    No human review. The agent that prepared this entry compared the statements and the proofs of
-    the library with the sources that it names as read; the entry itself has had no independent
-    review.
+    No human review. The agent that prepared the entry compared the statements and the arguments
+    of the proofs with the sources that could be read. An agent that wrote no part of the library
+    or of the entry checked the definitions, the statements, the attributions and this file
+    against the code and the sources.
 
 alignment:
   namespace: "TopologicalDimensionChallenge"
@@ -263,12 +267,14 @@ alignment:
       status: "proved"
       note: >-
         For finitely many closed subspaces, in every topological space.
-    - source: "Menger 1929, Theorem IV"
+    - source: "Menger 1929, pp. 428-430 (in the proof of Theorem IV)"
       lean: "TopologicalDimensionChallenge.hasCoveringDimensionLE_of_hasSmallInductiveDimensionLT"
       module: "TopologicalDimension.Challenge"
       status: "proved"
       note: >-
         The covering dimension of a compact metric space is at most its small inductive dimension.
+        Menger has compact subsets of R^n. For compact spaces the theorem is cited from Menger 1924
+        and Urysohn 1926, which were not read.
     - source: "the Poincaré-Miranda theorem"
       lean: "TopologicalDimensionChallenge.exists_eq_zero_of_nonpos_of_nonneg"
       module: "TopologicalDimension.Challenge"

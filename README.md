@@ -63,7 +63,7 @@ their source and which do not.
 | A space has covering dimension at most `n` if and only if every finite open cover has a finite open refinement that covers the space and of which more than `n + 1` different members never have a common point | [`hasCoveringDimensionLE_iff_exists_refinement`](DimensionTheory/Covering/Refinement.lean#L36) | Čech 1933 (the definition); Engelking, Proposition 1.6.9 |
 | A closed subspace of a space of covering dimension at most `n` has covering dimension at most `n` | [`HasCoveringDimensionLE.of_isClosed`](DimensionTheory/Covering/Inductive.lean#L58) | standard |
 | A space that is the union of finitely many closed subspaces of covering dimension at most `n` has covering dimension at most `n` | [`HasCoveringDimensionLE.of_iUnion_isClosed`](DimensionTheory/Covering/Inductive.lean#L136) | Čech 1933, for countably many in a normal space |
-| A compact metric space `X` with `ind X ≤ n` has covering dimension at most `n` | [`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`](DimensionTheory/Covering/Inductive.lean#L171) | Menger 1929, Satz IV |
+| A compact metric space `X` with `ind X ≤ n` has covering dimension at most `n` | [`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`](DimensionTheory/Covering/Inductive.lean#L171) | Menger 1924, Urysohn 1926; proof as in Menger 1929, pp. 428–430 |
 
 ### The cube and Euclidean space
 
@@ -81,8 +81,8 @@ their source and which do not.
 
 | Theorem | Lean | Source |
 | --- | --- | --- |
-| Let `E` be a real normed space of finite dimension at least `2n + 1`, and `L_0, L_1, …` affine subspaces of `E` of dimension at most `n`. The embeddings of `X` in `E` whose image meets no `L_i` are dense in the space `C(X, E)` with the uniform distance | [`HasCoveringDimensionLE.dense_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L165) | Hurewicz 1933; Engelking, Theorems 1.11.4 and 1.11.5 |
-| For affine subspaces `L_0, L_1, …` of `ℝ^(2n+1)` of dimension at most `n`, `X` embeds in `ℝ^(2n+1)` with an image that meets no `L_i` | [`HasCoveringDimensionLE.exists_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L194) | Menger 1926, Nöbeling 1931 |
+| Let `E` be a real normed space of finite dimension at least `2n + 1`, and `L_0, L_1, …` affine subspaces of `E` of dimension at most `n`. The embeddings of `X` in `E` whose image meets no `L_i` are dense in the space `C(X, E)` with the uniform distance | [`HasCoveringDimensionLE.dense_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L166) | Hurewicz 1933; Engelking, Theorems 1.11.4 and 1.11.5 |
+| For affine subspaces `L_0, L_1, …` of `ℝ^(2n+1)` of dimension at most `n`, `X` embeds in `ℝ^(2n+1)` with an image that meets no `L_i` | [`HasCoveringDimensionLE.exists_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L195) | Menger 1926, without the subspaces; Nöbeling 1931, for the planes on which `n + 1` coordinates have given rational values |
 | `X` embeds in Nöbeling's space, the set of the points of `ℝ^(2n+1)` that have at most `n` rational coordinates | [`HasCoveringDimensionLE.exists_isEmbedding_ncard_rational_le`](DimensionTheory/Embedding/NobelingSpace.lean#L46) | Nöbeling 1931 |
 
 ### The Menger sponge
@@ -111,7 +111,7 @@ A space is zero-dimensional here if it has a base of sets that are open and clos
 ## Palomar
 
 The headline theorems are packaged for the [Palomar registry](https://palomar-registry.org) as an
-entry, not submitted yet. An entry is a directory `palomar/<Entry>/`:
+entry, which has not been submitted. An entry is a directory `palomar/<Entry>/`:
 
 - `Challenge.lean` states the theorems, with `sorry` proofs and the definitions they need, importing
   only Mathlib;
@@ -162,7 +162,7 @@ The last column says how the proofs here depart from the source.
 | Source | Read | Used for | Departures |
 | --- | --- | --- | --- |
 | Engelking (1978) | Sections 1.1 to 1.3, 1.6 to 1.8, 1.11 | Prop 1.6.9; Thms 1.3.15, 1.11.4, 1.11.5; the route of Thm 1.11.6; the history | compact spaces only in Thms 1.11.4 and 1.11.5; Prop 1.6.9 without normality; in Thm 1.11.6 the function of one variable is constructed from its values on a dense set, not as a limit of piecewise linear ones |
-| Menger (1929) | pp. 428–430 | Satz IV; the lower bound for the dimension of Euclidean space | the sum theorem for the covering dimension in place of the one for the inductive dimension |
+| Menger (1929) | pp. 428–430 | the covering theorem in the proof of Satz IV; the lower bound for the dimension of Euclidean space (Satz IV) | the sum theorem for the covering dimension in place of the one for the inductive dimension |
 | Urysohn (1924) | the article | the embedding in `ℓ²` | the compactness of the Hilbert cube in place of his estimate for the inverse map |
 
 Cited for a statement or its origin, with another argument here:
@@ -220,7 +220,7 @@ of the embedding in Nöbeling's space, was found.
 | [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) | a definition of the covering dimension by refinements | theorems on the dimension of spaces |
 | [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) | a Poincaré–Miranda theorem on a product of two balls, from Brouwer's fixed point theorem; the Hausdorff dimension of the Menger sponge | the topological dimension of the sponge |
 | [haraldschilly/math-convex-analysis](https://github.com/haraldschilly/math-convex-analysis) | the Poincaré–Miranda theorem on boxes | dimension theory |
-| [HOL Light](https://github.com/jrh13/hol-light), `Multivariate/paths.ml` and `degree.ml` | the small inductive dimension of subsets of `ℝⁿ`: the dimension of `ℝⁿ`, sum and decomposition theorems | the covering dimension; embedding theorems |
+| [HOL Light](https://github.com/jrh13/hol-light), `Multivariate/paths.ml` and `degree.ml` | the small inductive dimension of subsets of `ℝⁿ`: the dimension of `ℝⁿ`, sum and decomposition theorems, the dimension `n` of the set of the points with at most `n` rational coordinates (`DIMENSION_ATMOST_RATIONAL_COORDINATES`) | the covering dimension; embedding theorems |
 | Mizar ([Pąk 2009](https://doi.org/10.2478/v10037-009-0027-5); only the abstract was read) | the small inductive dimension | |
 
 ## Shorter proofs

@@ -21,7 +21,8 @@ countably many given affine subspaces of dimension at most `n`.
 * `HasCoveringDimensionLE.exists_isEmbedding_forall_notMem`: the embedding theorem.
 
 K. Menger (1926) stated the theorem without the subspaces and proved it for `n = 1`. G. Nöbeling
-(1931) proved it, with the subspaces, by a sequence of maps that converges to an embedding. The
+(1931) proved it for separable metric spaces, with an image that misses the planes on which `n + 1`
+coordinates have given rational values, by a sequence of maps that converges to an embedding. The
 proof here, by the Baire category theorem, is due to W. Hurewicz (1933) and is the one of Theorems
 1.11.4 and 1.11.5 in R. Engelking's *Dimension Theory*: the maps of `X` into `ℝ^(2n+1)` that
 identify only points at distance less than `ε`, and those that miss one subspace, form dense open
@@ -188,9 +189,9 @@ theorem HasCoveringDimensionLE.dense_isEmbedding_forall_notMem [FiniteDimensiona
     exact lt_asymm hi ((hf i).1 x y hxy)
   exact ⟨(f.continuous.isClosedEmbedding hinj).isEmbedding, fun i x ↦ (hf i).2 (Set.mem_univ x)⟩
 
-/-- **Nöbeling's embedding theorem.** A compact metric space of covering dimension at most `n` has a
-topological embedding into `ℝ^(2n+1)` whose image misses each of countably many given affine
-subspaces of dimension at most `n`. -/
+/-- **The embedding theorem of Menger and Nöbeling**, for arbitrary subspaces. A compact metric
+space of covering dimension at most `n` has a topological embedding into `ℝ^(2n+1)` whose image
+misses each of countably many given affine subspaces of dimension at most `n`. -/
 theorem HasCoveringDimensionLE.exists_isEmbedding_forall_notMem {X : Type*} [MetricSpace X]
     [CompactSpace X] {n : ℕ} (h : HasCoveringDimensionLE X n)
     (L : ℕ → AffineSubspace ℝ (EuclideanSpace ℝ (Fin (2 * n + 1))))
