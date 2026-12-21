@@ -8,3 +8,4 @@ public import DimensionTheory.Embedding.Nobeling
 public import DimensionTheory.Embedding.TernaryInterpolation
 public import DimensionTheory.Euclidean.Dimension
 public import DimensionTheory.Euclidean.Lebesgue
+public import DimensionTheory.Euclidean.PoincareMiranda
