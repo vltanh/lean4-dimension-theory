@@ -14,5 +14,6 @@ public import DimensionTheory.Euclidean.Lebesgue
 public import DimensionTheory.Euclidean.PoincareMiranda
 public import DimensionTheory.Sponge.Digits
 public import DimensionTheory.Sponge.Dimension
+public import DimensionTheory.Sponge.Universal
 public import DimensionTheory.ZeroDimensional.Basic
 public import DimensionTheory.ZeroDimensional.Cantor
