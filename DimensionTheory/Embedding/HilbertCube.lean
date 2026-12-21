@@ -6,9 +6,6 @@ public import Mathlib.Topology.UnitInterval
 
 /-! # The Hilbert cube in the Hilbert space `ℓ²`
 
-P. Urysohn, *Der Hilbertsche Raum als Urbild der metrischen Räume*, Math. Ann. 92 (1924), 302-304:
-every separable metric space is homeomorphic to a subset of the Hilbert space `ℓ²`.
-
 * `lp.separableSpace_nat`: `ℓᵖ` over `ℕ` is separable for `1 ≤ p < ∞`: the finite combinations of
   the unit sequences are dense.
 * `exists_isEmbedding_hilbertCube_l2`: the map `x ↦ (xₙ / 2ⁿ)` embeds the Hilbert cube `[0, 1]^ℕ` in
@@ -16,6 +13,16 @@ every separable metric space is homeomorphic to a subset of the Hilbert space `�
   compact space.
 * `exists_isEmbedding_l2`: every separable metric space embeds in `ℓ²`, because it embeds in the
   Hilbert cube.
+
+The last theorem is due to P. Urysohn (1924). He sends a point `x` to the sequence of the numbers
+`dist x aₙ / n`, for a dense sequence `a` in a space of diameter at most `1`, and proves by
+estimates that the map and its inverse are continuous. Mathlib's embedding in the Hilbert cube has
+the same coordinates, up to the factors, and here the compactness of the cube replaces the second
+estimate.
+
+## References
+
+* P. Urysohn, *Der Hilbertsche Raum als Urbild der metrischen Räume*, Math. Ann. 92 (1924), 302-304.
 -/
 
 @[expose] public section
@@ -42,10 +49,10 @@ theorem exists_isEmbedding_hilbertCube_l2 :
       ‖lp.single (E := fun _ => ℝ) 2 n ((x n : ℝ) / 2 ^ n)‖ ≤ (1 / 2 : ℝ) ^ n := by
     intro n x
     rw [lp.norm_single (by norm_num), Real.norm_eq_abs, abs_of_nonneg (by
-      have := (x n).2.1
+      have := (x n).property.1
       positivity), one_div, inv_pow, ← one_div]
     gcongr
-    exact (x n).2.2
+    exact (x n).property.2
   have hsum : Summable fun n : ℕ => (1 / 2 : ℝ) ^ n := summable_geometric_two
   have hcont : Continuous fun x : ℕ → I =>
       ∑' n, lp.single (E := fun _ => ℝ) 2 n ((x n : ℝ) / 2 ^ n) :=

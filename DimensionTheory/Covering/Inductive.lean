@@ -1,6 +1,6 @@
 module
 
-public import DimensionTheory.Covering.Defs
+public import DimensionTheory.Defs
 public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
@@ -14,10 +14,22 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 * `HasSmallInductiveDimensionLT.hasCoveringDimensionLE`: the covering dimension of a compact metric
   space is at most its small inductive dimension.
 
+E. Čech (1933) proved the sum theorem for countably many closed subspaces of a normal space. The
+finite case holds without a separation axiom, by a shorter argument, which is used here: shrink the
+cover on one of the subspaces after the other.
+
+The comparison of the two dimensions follows K. Menger (1929), in the proof of his Satz IV
+(pp. 428-430). Cover the space by finitely many basic sets, of which each lies in a member of the
+given cover, and make them disjoint one after the other. What they leave of the space is covered by
+their frontiers, on which, by induction and the sum theorem, the given cover can be shrunk so that
+`n + 1` members have no common point. With the disjoint sets this gives a cover of which `n + 2`
+members have no common point. Menger applies the sum theorem for the inductive dimension to the
+union of the frontiers, and here it is the one for the covering dimension.
+
 ## References
 
-* R. Engelking, *Dimension theory*, North-Holland, 1978, sections 1.5 and 3.1.
-* W. Hurewicz, H. Wallman, *Dimension theory*, Princeton University Press, 1941, chapters III and V.
+* E. Čech, *Příspěvek k teorii dimense*, Časopis Pěst. Mat. Fys. 62 (1933), 277-291.
+* K. Menger, *Zur Dimensions- und Kurventheorie*, Monatsh. Math. Phys. 36 (1929), 411-432.
 -/
 
 @[expose] public section
@@ -62,7 +74,7 @@ theorem HasCoveringDimensionLE.of_isClosed {X : Type*} [TopologicalSpace X] {n :
   · rw [← hWU i]
     exact hVU (some i) hx
   · obtain ⟨_ | i, hi⟩ := mem_iUnion.1 (hVc.ge (mem_univ (x : X)))
-    · exact absurd x.2 (hVU none hi)
+    · exact absurd x.property (hVU none hi)
     · exact mem_iUnion.2 ⟨i, hi⟩
   · refine eq_empty_of_forall_notMem fun x hx => ?_
     refine eq_empty_iff_forall_notMem.1

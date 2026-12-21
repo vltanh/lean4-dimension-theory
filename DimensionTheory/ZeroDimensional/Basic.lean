@@ -7,17 +7,15 @@ public import Mathlib.Topology.Order.DenselyOrdered
 /-! # Zero-dimensional subspaces
 
 * `zeroDimensionalSpace_of_forall_exists_frontier_disjoint`: a set `S` is zero-dimensional as a
-  subspace when every point of `S` has arbitrarily small open neighbourhoods in the whole space
+  subspace when every point of `S` has arbitrarily small open neighborhoods in the whole space
   whose frontiers miss `S`.
 * `TopologicalSpace.IsTopologicalBasis.zeroDimensionalSpace_subtype`: in particular when the
   frontiers of the members of a base miss `S`.
 * `Real.zeroDimensionalSpace_of_dense_compl`: a set of real numbers with dense complement is
   zero-dimensional.
 
-## References
-
-* K. Menger, *Dimensionstheorie*, Teubner, 1928.
-* W. Hurewicz, H. Wallman, *Dimension Theory*, Princeton University Press, 1941, Chapter II.
+For separable metric spaces the first two are one direction of Propositions 1.2.12 and 1.2.13 in
+R. Engelking, *Dimension Theory*, North-Holland, 1978.
 -/
 
 @[expose] public section
@@ -33,12 +31,12 @@ theorem IsOpen.isClopen_preimage_val_of_disjoint_frontier {S V : Set X} (hV : Is
   have : ((↑) ⁻¹' V : Set S) = (↑) ⁻¹' closure V := by
     refine Subset.antisymm (preimage_mono subset_closure) fun x hx => ?_
     by_contra hxV
-    exact disjoint_left.1 h (hV.frontier_eq ▸ ⟨hx, hxV⟩) x.2
+    exact disjoint_left.1 h (hV.frontier_eq ▸ ⟨hx, hxV⟩) x.property
   rw [this]
   exact isClosed_closure.preimage continuous_subtypeVal
 
 /-- A set `S` is zero-dimensional as a subspace when every point of `S` has arbitrarily small open
-neighbourhoods in the whole space whose frontiers miss `S`. -/
+neighborhoods in the whole space whose frontiers miss `S`. -/
 theorem zeroDimensionalSpace_of_forall_exists_frontier_disjoint {S : Set X}
     (h : ∀ x ∈ S, ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ Disjoint (frontier V) S) :
     ZeroDimensionalSpace S := by
@@ -46,7 +44,7 @@ theorem zeroDimensionalSpace_of_forall_exists_frontier_disjoint {S : Set X}
   refine fun x => ⟨fun N => ⟨fun hN => ?_, fun ⟨W, ⟨hW, hxW⟩, hWN⟩ =>
     Filter.mem_of_superset (hW.isOpen.mem_nhds hxW) hWN⟩⟩
   obtain ⟨U, hU, hUN⟩ := (mem_nhds_subtype S x N).1 hN
-  obtain ⟨V, hVo, hxV, hVU, hd⟩ := h x x.2 U hU
+  obtain ⟨V, hVo, hxV, hVU, hd⟩ := h x x.property U hU
   exact ⟨_, ⟨hVo.isClopen_preimage_val_of_disjoint_frontier hd, hxV⟩,
     (preimage_mono hVU).trans hUN⟩
 

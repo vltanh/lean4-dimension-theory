@@ -5,15 +5,20 @@ public import Mathlib.Topology.MetricSpace.Perfect
 
 /-! # Zero-dimensional spaces in the Cantor space
 
-W. Sierpiński, *Sur les ensembles connexes et non connexes*, Fund. Math. 2 (1921), 81-95: the
-separable zero-dimensional metric spaces are, up to homeomorphism, the sets of irrational numbers.
-See R. Engelking, *Dimension Theory*, North-Holland, 1978, Section 1.3.
-
 * `exists_isEmbedding_nat_bool`: a second countable zero-dimensional `T0` space embeds in the Cantor
   space `ℕ → Bool`. Given a sequence of clopen sets that is a base, a point is sent to the sequence
   that says in which of them it lies.
 * `exists_isEmbedding_of_not_countable`: it embeds in every uncountable Polish space, because the
   Cantor space does.
+
+The first theorem is due to W. Sierpiński (1921), for separable metric spaces (R. Engelking,
+*Dimension Theory*, notes to Section 1.3). The proof is the one of Theorem 1.3.15 there. The second
+theorem contains the universality of the space of irrational numbers.
+
+## References
+
+* W. Sierpiński, *Sur les ensembles connexes et non connexes*, Fund. Math. 2 (1921), 81-95.
+* R. Engelking, *Dimension Theory*, North-Holland, 1978, Section 1.3.
 -/
 
 @[expose] public section

@@ -59,7 +59,7 @@ theorem AffineSubspace.sum_smul_mem_of_sum_eq_one (S : AffineSubspace ℝ E) {ι
 /-- A nonempty affine subspace of dimension `d` and `m` points with `d + m < finrank ℝ E` do not
 span the space. -/
 private theorem AffineSubspace.sup_affineSpan_image_ne_top_of_nonempty [FiniteDimensional ℝ E]
-    (L : AffineSubspace ℝ E) {ι : Type*} [DecidableEq ι] (p : ι → E) (s : Finset ι)
+    (L : AffineSubspace ℝ E) {ι : Type*} (p : ι → E) (s : Finset ι)
     (h : finrank ℝ L.direction + s.card < finrank ℝ E) {l₀ : E} (hl₀ : l₀ ∈ L) :
     L ⊔ affineSpan ℝ (p '' s) ≠ ⊤ := by
   classical
@@ -147,8 +147,8 @@ theorem exists_generalPosition [FiniteDimensional ℝ E] {n : ℕ} (hE : 2 * n +
     obtain ⟨p, hp, h₁, h₂⟩ := ih
     -- the new point avoids finitely many proper affine subspaces
     let κ := {s : Finset ι // s.card ≤ 2 * n + 1} ⊕ {s : Finset ι // s.card ≤ n}
-    let S : κ → AffineSubspace ℝ E := Sum.elim (fun s ↦ affineSpan ℝ (p '' s.1))
-      fun s ↦ L ⊔ affineSpan ℝ (p '' s.1)
+    let S : κ → AffineSubspace ℝ E := Sum.elim (fun s ↦ affineSpan ℝ (p '' s.val))
+      fun s ↦ L ⊔ affineSpan ℝ (p '' s.val)
     have hS : ∀ k, S k ≠ ⊤ := by
       rintro (⟨s, hs⟩ | ⟨s, hs⟩)
       · exact affineSpan_image_ne_top_of_card_le_finrank p s (hs.trans hE)

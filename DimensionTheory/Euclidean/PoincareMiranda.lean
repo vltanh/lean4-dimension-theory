@@ -14,15 +14,16 @@ public import Mathlib.Topology.UnitInterval
 /-! # The Poincaré–Miranda theorem
 
 A continuous map `f` from the cube `[0, 1]^ι` to `ℝ^ι` whose coordinate `f j` is nonpositive on the
-face `x j = 0` and nonnegative on the face `x j = 1` has a zero (H. Poincaré 1883, C. Miranda 1940).
+face `x j = 0` and nonnegative on the face `x j = 1` has a zero. The theorem is named after
+H. Poincaré and C. Miranda.
 
-The proof is combinatorial. Every point of the grid `{0, …, m}^ι` carries, for every `j`, a label
-mod `2`, which is `0` on the face `x j = 0` and `1` on the face `x j = m`. For every cell of the
-grid, take the sum over the monotone edge paths of the cell of the product of the jumps of the
-labels along the path, the first label along the first edge, the second along the second one, and so
-on (the cup product of the coboundaries of the labels). The discrete Stokes formula and induction on
-the dimension show that these numbers add up to `1`, so that all labels jump in some cell. Uniform
-continuity and compactness then give a zero.
+The proof is combinatorial, and was not taken from a source. Every point of the grid `{0, …, m}^ι`
+carries, for every `j`, a label mod `2`, which is `0` on the face `x j = 0` and `1` on the face
+`x j = m`. For every cell of the grid, take the sum over the monotone edge paths of the cell of the
+product of the jumps of the labels along the path, the first label along the first edge, the second
+along the second one, and so on (the cup product of the coboundaries of the labels). The discrete
+Stokes formula and induction on the dimension show that these numbers add up to `1`, so that all
+labels jump in some cell. Uniform continuity and compactness then give a zero.
 
 * `PoincareMiranda.exists_cell`: the discrete theorem: in some cell of the grid every label takes
   both values.
@@ -30,8 +31,7 @@ continuity and compactness then give a zero.
 
 ## References
 
-* C. Miranda, *Un'osservazione su un teorema di Brouwer*, Boll. Un. Mat. Ital. 3 (1940), 5-7.
-* H. W. Kuhn, *Some combinatorial lemmas in topology*, IBM J. Res. Develop. 4 (1960), 518-524.
+* W. Kulpa, *The Poincaré-Miranda theorem*, Amer. Math. Monthly 104 (1997), 545-550.
 -/
 
 @[expose] public section
@@ -288,11 +288,15 @@ theorem sum_box_pathSum (h0 : ∀ j x, x j = 0 → lab j x = 0) (h1 : ∀ j x, x
       · intro y hy
         rw [h1 a y (hy.trans hxa), h1 a x hxa]
 
+omit [DecidableEq ι] [Fintype ι] in
 /-- The discrete Poincaré–Miranda theorem: if the label `j` is `0` on the face `x j = 0` and `1` on
 the face `x j = m` of the grid, then in some cell of the grid every label takes both values. -/
-theorem exists_cell (h0 : ∀ j x, x j = 0 → lab j x = 0) (h1 : ∀ j x, x j = m → lab j x = 1) :
+theorem exists_cell [Finite ι] (h0 : ∀ j x, x j = 0 → lab j x = 0)
+    (h1 : ∀ j x, x j = m → lab j x = 1) :
     ∃ x : ι → ℕ, (∀ i, x i < m) ∧ ∀ j, ∃ u v : ι → ℕ, (∀ i, x i ≤ u i ∧ u i ≤ x i + 1) ∧
       (∀ i, x i ≤ v i ∧ v i ≤ x i + 1) ∧ lab j u = 0 ∧ lab j v = 1 := by
+  classical
+  cases nonempty_fintype ι
   have h := sum_box_pathSum lab m h0 h1 (l := univ.toList) (nodup_toList _) (J := univ) (by simp)
   obtain ⟨x, hx, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero (h.trans_ne one_ne_zero)
   refine ⟨x, fun i => by simpa using (mem_box m).1 hx i, fun j => ?_⟩
@@ -341,7 +345,7 @@ theorem exists_dist_le {f : (ι → unitInterval) → ι → ℝ} (hf : Continuo
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hδ
   set m : ℕ := n + 1 with hm
   have hmδ : 1 / (m : ℝ) < δ := by simpa [hm] using hn
-  have hm0 : (m : ℝ) ≠ 0 := by simp [hm]; positivity
+  have hm0 : (m : ℝ) ≠ 0 := by rw [hm]; positivity
   let lab : ι → (ι → ℕ) → ZMod 2 := fun j x =>
     if x j = 0 then 0 else if x j = m ∨ 0 ≤ f (gridPoint m x) j then 1 else 0
   obtain ⟨x, -, hx⟩ := exists_cell lab m (fun j x h => by simp [lab, h])

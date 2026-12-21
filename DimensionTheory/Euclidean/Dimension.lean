@@ -1,6 +1,7 @@
 module
 
 public import DimensionTheory.Covering.Inductive
+public import DimensionTheory.Covering.Refinement
 public import DimensionTheory.Euclidean.Lebesgue
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
@@ -8,14 +9,25 @@ public import Mathlib.Topology.InductiveDimension.Functions
 
 /-! # The dimension of Euclidean space
 
-* `smallInductiveDimension_euclideanSpace`: the small inductive dimension of `ℝⁿ` is `n` (L. E. J.
-  Brouwer 1913, P. Urysohn, K. Menger).
+* `smallInductiveDimension_euclideanSpace`: the small inductive dimension of `ℝⁿ` is `n`.
 * `smallInductiveDimension_cube`: that of the cube `[0, 1]ⁿ` is `n`.
+* `hasCoveringDimensionLE_cube_iff`: the cube `[0, 1]ⁿ` has covering dimension at most `m` if and
+  only if `n ≤ m`.
 
-The upper bound goes through spheres: a point of a sphere has small neighborhoods in it whose
-frontiers lie on spheres of one dimension less, the sections of the sphere by hyperplanes. The lower
-bound is the Lebesgue covering theorem, since the covering dimension of the cube is at most its
-small inductive dimension.
+The theorem on the small inductive dimension is due to K. Menger (1924) and P. Urysohn (1925,
+announced in 1922), who reduce it to the Lebesgue covering theorem (R. Engelking, *Dimension
+Theory*, notes to Section 1.8). The lower bound is this reduction, as in Menger (1929),
+pp. 428-430: the covering dimension of the cube is at most its small inductive dimension.
+
+The upper bound goes through spheres, an argument that was not taken from a source: a point of a
+sphere has small neighborhoods in it whose frontiers lie on spheres of one dimension less, the
+sections of the sphere by hyperplanes. Menger's neighborhoods are intervals, and he applies the sum
+theorem to their faces.
+
+## References
+
+* K. Menger, *Zur Dimensions- und Kurventheorie*, Monatsh. Math. Phys. 36 (1929), 411-432.
+* R. Engelking, *Dimension Theory*, North-Holland, 1978, Section 1.8.
 -/
 
 @[expose] public section
@@ -45,13 +57,13 @@ theorem exists_isInducing_sphere_inter {E : Type*} [NormedAddCommGroup E] [Inner
     nlinarith
   have horth : ∀ x : (sphere (0 : E) R ∩ sphere p r : Set E),
       (x : E) - (c / R ^ 2) • p ∈ (ℝ ∙ p)ᗮ := fun x => by
-    rw [Submodule.mem_orthogonal_singleton_iff_inner_left, inner_sub_left, hinner x x.2,
+    rw [Submodule.mem_orthogonal_singleton_iff_inner_left, inner_sub_left, hinner x x.property,
       real_inner_smul_left, real_inner_self_eq_norm_sq, hp, div_mul_cancel₀ _ hR2.ne', sub_self]
   have hnorm : ∀ x : (sphere (0 : E) R ∩ sphere p r : Set E),
       (⟨_, horth x⟩ : (ℝ ∙ p)ᗮ) ∈ sphere (0 : (ℝ ∙ p)ᗮ) √(R ^ 2 - c ^ 2 / R ^ 2) := fun x => by
     have h : ‖(x : E) - (c / R ^ 2) • p‖ ^ 2 = R ^ 2 - c ^ 2 / R ^ 2 := by
-      rw [norm_sub_sq_real, mem_sphere_zero_iff_norm.1 x.2.1, real_inner_smul_right, hinner x x.2,
-        norm_smul, mul_pow, hp, Real.norm_eq_abs, sq_abs]
+      rw [norm_sub_sq_real, mem_sphere_zero_iff_norm.1 x.property.1, real_inner_smul_right,
+        hinner x x.property, norm_smul, mul_pow, hp, Real.norm_eq_abs, sq_abs]
       field_simp
       ring
     rw [mem_sphere_zero_iff_norm, ← h]
@@ -83,14 +95,14 @@ theorem hasSmallInductiveDimensionLT_sphere (m : ℕ) {E : Type*} [NormedAddComm
       exact ⟨ball p (min ε (R / 2)), ⟨p, _, h1, (min_le_right _ _).trans_lt (half_lt_self hR), rfl⟩,
         mem_ball_self h1, (ball_subset_ball (min_le_left _ _)).trans hεU⟩
     · rintro _ ⟨p, r, hr, hrR, rfl⟩
-      obtain ⟨ρ, hρ, f, hf⟩ := exists_isInducing_sphere_inter hR hr hrR p.2
+      obtain ⟨ρ, hρ, f, hf⟩ := exists_isInducing_sphere_inter hR hr hrR p.property
       have hp0 : (p : E) ≠ 0 := ne_zero_of_mem_sphere hR.ne' p
       have hfin : finrank ℝ (ℝ ∙ (p : E))ᗮ = m := by
         have := Fact.mk hE
         exact Submodule.finrank_orthogonal_span_singleton hp0
       have hmaps : ∀ x : frontier (ball p r), ((x : sphere (0 : E) R) : E) ∈
           (sphere (0 : E) R ∩ sphere (p : E) r : Set E) := fun x =>
-        ⟨x.1.2, (frontier_ball_subset_sphere x.2 : dist x.1 p = r)⟩
+        ⟨x.val.property, (frontier_ball_subset_sphere x.property : dist x.val p = r)⟩
       refine IsInducing.hasSmallInductiveDimensionLT (hf.comp (g := f)
         (f := fun x : frontier (ball p r) => ⟨_, hmaps x⟩) ?_) (ih hfin hρ)
       exact IsInducing.codRestrict (IsInducing.subtypeVal.comp IsInducing.subtypeVal) hmaps
@@ -109,7 +121,7 @@ theorem hasSmallInductiveDimensionLE_of_finrank_eq {E : Type*} [NormedAddCommGro
   · rintro _ ⟨p, r, hr, rfl⟩
     have hmaps : ∀ x : frontier (ball p r), (x : E) - p ∈ sphere (0 : E) r := fun x => by
       rw [mem_sphere_zero_iff_norm, ← dist_eq_norm]
-      exact frontier_ball_subset_sphere x.2
+      exact frontier_ball_subset_sphere x.property
     refine IsInducing.hasSmallInductiveDimensionLT
       (f := fun x : frontier (ball p r) => (⟨_, hmaps x⟩ : sphere (0 : E) r)) ?_
       (hasSmallInductiveDimensionLT_sphere n hE hr)
@@ -143,3 +155,14 @@ theorem smallInductiveDimension_cube (n : ℕ) :
   smallInductiveDimension_eq n ((isInducing_cube n).hasSmallInductiveDimensionLE
     (hasSmallInductiveDimensionLE_of_finrank_eq finrank_euclideanSpace_fin))
     (not_hasSmallInductiveDimensionLT_cube n)
+
+/-- The cube `[0, 1]ⁿ` has covering dimension at most `m` if and only if `n ≤ m`. -/
+theorem hasCoveringDimensionLE_cube_iff {n m : ℕ} :
+    HasCoveringDimensionLE (Fin n → unitInterval) m ↔ n ≤ m := by
+  refine ⟨fun h => ?_, fun h => HasCoveringDimensionLE.mono h ?_⟩
+  · by_contra! hmn
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_zero_of_lt hmn)
+    exact not_hasCoveringDimensionLE_cube k (h.mono (Nat.lt_succ_iff.1 hmn))
+  · exact HasSmallInductiveDimensionLT.hasCoveringDimensionLE ((isInducing_cube
+      n).hasSmallInductiveDimensionLE (hasSmallInductiveDimensionLE_of_finrank_eq
+        finrank_euclideanSpace_fin))

@@ -1,7 +1,8 @@
 module
 
-public import DimensionTheory.Covering.Defs
 public import DimensionTheory.Covering.Inductive
+public import DimensionTheory.Covering.Refinement
+public import DimensionTheory.Defs
 public import DimensionTheory.Embedding.GeneralPosition
 public import DimensionTheory.Embedding.HilbertCube
 public import DimensionTheory.Embedding.MengerSponge
