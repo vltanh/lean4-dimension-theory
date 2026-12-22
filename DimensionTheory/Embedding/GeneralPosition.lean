@@ -31,9 +31,7 @@ theorem exists_dist_lt_forall_notMem [FiniteDimensional ℝ E] {κ : Type*} [Cou
   borelize E
   by_contra! hcon
   let μ : MeasureTheory.Measure E := MeasureTheory.Measure.addHaar
-  have hsub : Metric.ball c δ ⊆ ⋃ k, (S k : Set E) := fun q hq ↦ by
-    obtain ⟨k, hk⟩ := hcon q hq
-    exact Set.mem_iUnion.2 ⟨k, hk⟩
+  have hsub : Metric.ball c δ ⊆ ⋃ k, (S k : Set E) := fun q hq ↦ by simp_all
   have h0 : μ (⋃ k, (S k : Set E)) = 0 :=
     MeasureTheory.measure_iUnion_null fun k ↦
       MeasureTheory.Measure.addHaar_affineSubspace μ (S k) (hS k)
@@ -45,8 +43,7 @@ theorem AffineSubspace.sum_smul_mem_of_sum_eq_one (S : AffineSubspace ℝ E) {ι
     ∑ j ∈ s, w j • p j ∈ S := by
   obtain ⟨j₀, hj₀⟩ : s.Nonempty := by
     rw [← Finset.ne_empty_iff_nonempty]
-    rintro rfl
-    simp at hw
+    grind
   have h : ∑ j ∈ s, w j • p j = (∑ j ∈ s, w j • (p j - p j₀)) +ᵥ p j₀ := by
     simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hw, one_smul, vadd_eq_add,
       sub_add_cancel]
@@ -91,10 +88,7 @@ theorem affineSpan_image_ne_top_of_card_le_finrank [FiniteDimensional ℝ E] {ι
   · simp
   · have hle : affineSpan ℝ (p '' s) ≤ affineSpan ℝ {p a} ⊔ affineSpan ℝ (p '' (s.erase a)) := by
       rw [← AffineSubspace.span_union, ← Set.image_singleton, ← Set.image_union]
-      refine affineSpan_mono ℝ (Set.image_mono fun j hj ↦ ?_)
-      by_cases hja : j = a
-      · exact Or.inl hja
-      · exact Or.inr (Finset.mem_coe.2 (Finset.mem_erase.2 ⟨hja, hj⟩))
+      simp_all
     refine ne_top_of_le_ne_top (AffineSubspace.sup_affineSpan_image_ne_top_of_nonempty
       (affineSpan ℝ {p a}) p _ ?_ (mem_affineSpan ℝ rfl)) hle
     rw [direction_affineSpan, vectorSpan_singleton, finrank_bot, zero_add]
@@ -141,8 +135,7 @@ theorem exists_generalPosition [FiniteDimensional ℝ E] {n : ℕ} (hE : 2 * n +
   | empty =>
     refine ⟨c, fun j ↦ by rwa [dist_self], fun s hs _ w _ _ j hj ↦ ?_, fun s hs _ w hw ↦ ?_⟩
     · exact absurd (hs hj) (Finset.notMem_empty j)
-    · rw [Finset.subset_empty.1 hs, Finset.sum_empty] at hw
-      exact absurd hw zero_ne_one
+    simp_all
   | insert a t hat ih =>
     obtain ⟨p, hp, h₁, h₂⟩ := ih
     -- the new point avoids finitely many proper affine subspaces
@@ -168,19 +161,12 @@ theorem exists_generalPosition [FiniteDimensional ℝ E] {n : ℕ} (hE : 2 * n +
         rw [← Finset.add_sum_erase s _ has, hsum _ (Finset.notMem_erase a s),
           Function.update_self]
     have hsub : ∀ s ⊆ insert a t, s.erase a ⊆ t := fun s hs ↦ Finset.subset_insert_iff.1 hs
-    have hsub' : ∀ s ⊆ insert a t, a ∉ s → s ⊆ t := fun s hs has ↦
-      (Finset.subset_insert_iff_of_notMem has).1 hs
+    have hsub' : ∀ s ⊆ insert a t, a ∉ s → s ⊆ t := by grind
     refine ⟨Function.update p a q, fun j ↦ ?_, fun s hs hcard w hw hwp ↦ ?_,
       fun s hs hcard w hw hwp ↦ ?_⟩
-    · by_cases hj : j = a
-      · rw [hj, Function.update_self]
-        exact hq
-      · rw [Function.update_of_ne hj]
-        exact hp j
+    · grind
     · by_cases has : a ∈ s
-      · have hcard' : (s.erase a).card ≤ 2 * n + 1 := by
-          rw [Finset.card_erase_of_mem has]
-          lia
+      · have hcard' : (s.erase a).card ≤ 2 * n + 1 := by grind
         rw [hsum' s has] at hwp
         rw [← Finset.add_sum_erase s _ has] at hw
         have hwa : w a = 0 := by
@@ -194,23 +180,16 @@ theorem exists_generalPosition [FiniteDimensional ℝ E] {n : ℕ} (hE : 2 * n +
             mem_affineSpan ℝ (Set.mem_image_of_mem p hj)
           rw [← Finset.mul_sum, eq_neg_of_add_eq_zero_right hw, neg_mul_neg, inv_mul_cancel₀ hwa]
         rw [hwa, zero_smul, zero_add] at hwp
-        rw [hwa, zero_add] at hw
-        intro j hj
-        by_cases hja : j = a
-        · rw [hja, hwa]
-        · exact h₁ _ (hsub s hs) (by lia) w hw hwp j (Finset.mem_erase.2 ⟨hja, hj⟩)
+        grind
       · rw [hsum s has] at hwp
         exact h₁ s (hsub' s hs has) hcard w hw hwp
     · by_cases has : a ∈ s
-      · have hcard' : (s.erase a).card ≤ n := by
-          rw [Finset.card_erase_of_mem has]
-          lia
+      · have hcard' : (s.erase a).card ≤ n := by grind
         rw [hsum' s has] at hwp
         rw [← Finset.add_sum_erase s _ has] at hw
         by_cases hwa : w a = 0
         · rw [hwa, zero_smul, zero_add] at hwp
-          rw [hwa, zero_add] at hw
-          exact h₂ _ (hsub s hs) (by lia) w hw hwp
+          grind
         · refine hq₂ (s.erase a) hcard' ?_
           have hyS := (le_sup_left : L ≤ L ⊔ affineSpan ℝ (p '' (s.erase a))) hwp
           set y := w a • q + ∑ j ∈ s.erase a, w j • p j with hy
@@ -218,8 +197,7 @@ theorem exists_generalPosition [FiniteDimensional ℝ E] {n : ℕ} (hE : 2 * n +
             have h' : ∑ j ∈ s.erase a, w j • (y - p j) = w a • (q - y) := by
               simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul]
               rw [eq_sub_of_add_eq' hw, sub_smul, one_smul]
-              nth_rw 1 [hy]
-              abel
+              grind
             rw [h', inv_smul_smul₀ hwa, vadd_eq_add, sub_add_cancel]
           rw [hqy]
           refine AffineSubspace.vadd_mem_of_mem_direction (Submodule.smul_mem _ _
@@ -227,5 +205,4 @@ theorem exists_generalPosition [FiniteDimensional ℝ E] {n : ℕ} (hE : 2 * n +
               (AffineSubspace.vsub_mem_direction hyS ?_))) hyS
           exact (le_sup_right : _ ≤ L ⊔ affineSpan ℝ (p '' (s.erase a)))
             (mem_affineSpan ℝ (Set.mem_image_of_mem p hj))
-      · rw [hsum s has] at hwp
-        exact h₂ s (hsub' s hs has) hcard w hw hwp
+      simp_all

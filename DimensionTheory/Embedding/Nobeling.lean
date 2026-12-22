@@ -85,8 +85,7 @@ theorem HasCoveringDimensionLE.exists_dist_le_forall_notMem [FiniteDimensional �
     refine Set.eq_univ_of_forall fun x ↦ ?_
     obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (hcov (Set.mem_univ x))
     refine Set.mem_iUnion.2 ⟨e.symm ⟨y, ht.mem_toFinset.2 hy⟩, ?_⟩
-    simp only [c, Equiv.apply_symm_apply]
-    exact hxy
+    grind
   obtain ⟨V, hVo, hVU, hV, hVn⟩ := h _ _ (fun _ ↦ Metric.isOpen_ball) hcovc
   obtain ⟨φ, hφ⟩ := PartitionOfUnity.exists_isSubordinate isClosed_univ V hVo hV.ge
   have hφV : ∀ j x, φ j x ≠ 0 → x ∈ V j := fun j x hx ↦ hφ j (subset_tsupport _ hx)
@@ -99,14 +98,12 @@ theorem HasCoveringDimensionLE.exists_dist_le_forall_notMem [FiniteDimensional �
   have hg : ∀ x, g x = ∑ j, φ j x • p j := fun _ ↦ rfl
   -- the indices that count at a point
   let s : X → Finset (Fin ht.toFinset.card) := fun x ↦ {j | φ j x ≠ 0}
-  have hs : ∀ x j, j ∉ s x → φ j x = 0 := fun x j hj ↦ by
-    simpa only [s, Finset.mem_filter, Finset.mem_univ, true_and, not_not] using hj
+  have hs : ∀ x j, j ∉ s x → φ j x = 0 := by grind
   have hs' : ∀ x j, j ∈ s x → φ j x ≠ 0 := fun x j hj ↦ (Finset.mem_filter.1 hj).2
   have hcard : ∀ x, (s x).card ≤ n + 1 := fun x ↦ by
     by_contra! hlt
     have hx : x ∈ ⋂ i ∈ s x, V i := Set.mem_iInter₂.2 fun j hj ↦ hφV j x (hs' x j hj)
-    rw [hVn _ hlt] at hx
-    exact hx
+    grind
   refine ⟨g, (ContinuousMap.dist_le hδ.le).2 fun x ↦ ?_, fun x y hxy ↦ ?_, fun x hx ↦ ?_⟩
   · have hsub : g x - f x = ∑ j, φ j x • (p j - f x) := by
       rw [hg]
@@ -143,9 +140,7 @@ theorem HasCoveringDimensionLE.exists_dist_le_forall_notMem [FiniteDimensional �
             hsum' y Finset.subset_union_right, hxy, sub_self])
     obtain ⟨j, hj⟩ := φ.exists_pos (Set.mem_univ x)
     have hjs : j ∈ s x := Finset.mem_filter.2 ⟨Finset.mem_univ j, hj.ne'⟩
-    have hjy : φ j y ≠ 0 := by
-      rw [← sub_eq_zero.1 (hzero j (Finset.mem_union_left _ hjs))]
-      exact hj.ne'
+    have hjy : φ j y ≠ 0 := by grind
     have h₁ := (Metric.mem_ball.1 (hVU j (hφV j x hj.ne'))).trans_le (min_le_right _ _)
     have h₂ := (Metric.mem_ball.1 (hVU j (hφV j y hjy))).trans_le (min_le_right _ _)
     linarith [dist_triangle_right x y (c j)]
@@ -156,8 +151,7 @@ theorem HasCoveringDimensionLE.exists_dist_le_forall_notMem [FiniteDimensional �
         rw [hg]
         refine Finset.sum_subset (Finset.subset_univ _) fun j _ hj ↦ ?_
         rw [hs x j hj, zero_smul]
-      rw [this]
-      exact hx
+      grind
 
 /-- **The embeddings are dense.** Let `X` be a compact metric space of covering dimension at most
 `n`, and let countably many affine subspaces of dimension at most `n` be given in a normed space of

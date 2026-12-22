@@ -67,8 +67,7 @@ theorem exists_between_of_steps_tendsto_zero {a : ℕ → ℤ → ℝ} (hmono : 
     ⟨m, fun z hz ↦ ((hmono n).lt_iff_lt.1 (hz.trans_lt hm)).le⟩ (hbot n x)
   refine ⟨(n, j + 1), not_le.1 fun hle ↦ ?_, ?_⟩
   · exact absurd (hjmax _ hle) (by lia)
-  · have := hstep n j
-    linarith
+  grind
 
 /-- The step of the construction. A strictly increasing sequence `a : ℤ → ℝ` is refined to `a'` with
 `a' (3j) = a j`: between `a j` and `a (j + 1)` a point `d` of the dense set `D` is chosen near the
@@ -95,42 +94,24 @@ theorem exists_ternary_refinement {D : Set ℝ} (hD : Dense D) {ε : Finset ℝ 
   let a' : ℤ → ℝ := fun k ↦
     if k % 3 = 0 then a (k / 3) else if k % 3 = 1 then d (k / 3) - η (k / 3)
       else d (k / 3) + η (k / 3)
-  have h0 : ∀ j, a' (3 * j) = a j := fun j ↦ by
-    have h₁ : 3 * j % 3 = 0 := by lia
-    have h₂ : 3 * j / 3 = j := by lia
-    simp only [a', h₁, h₂, ite_true]
-  have h1 : ∀ j, a' (3 * j + 1) = d j - η j := fun j ↦ by
-    have h₁ : (3 * j + 1) % 3 = 1 := by lia
-    have h₂ : (3 * j + 1) / 3 = j := by lia
-    simp only [a', h₁, h₂, ite_true, one_ne_zero, ite_false]
+  have h0 : ∀ j, a' (3 * j) = a j := fun j ↦ by grind
+  have h1 : ∀ j, a' (3 * j + 1) = d j - η j := fun j ↦ by grind
   have h2 : ∀ j, a' (3 * j + 2) = d j + η j := fun j ↦ by
     have h₁ : (3 * j + 2) % 3 = 2 := by lia
-    have h₂ : (3 * j + 2) / 3 = j := by lia
-    simp only [a', h₁, h₂, ite_false, two_ne_zero, OfNat.ofNat_ne_one]
-  have h3 : ∀ j, a' (3 * j + 2 + 1) = a (j + 1) := fun j ↦ by
-    rw [← h0]
-    congr 1
-    ring
+    grind
+  have h3 : ∀ j, a' (3 * j + 2 + 1) = a (j + 1) := fun j ↦ by grind
   have hcases : ∀ k : ℤ, ∃ j, k = 3 * j ∨ k = 3 * j + 1 ∨ k = 3 * j + 2 := fun k ↦
     ⟨k / 3, by lia⟩
   refine ⟨a', strictMono_int_of_lt_succ fun k ↦ ?_, h0, fun c hc k ↦ ?_, F, ?_, fun j hj hjN ↦ ?_⟩
   · obtain ⟨j, rfl | rfl | rfl⟩ := hcases k
-    · rw [h0, h1]
-      linarith [hpos j, hη' j, hd₁ j]
-    · rw [add_assoc, one_add_one_eq_two, h1, h2]
-      linarith [hη j]
-    · rw [h2, h3]
-      linarith [hpos j, hη' j, hd₂ j]
+    · grind
+    · grind
+    grind
   · obtain ⟨j, rfl | rfl | rfl⟩ := hcases k
-    · rw [h0, h1]
-      linarith [hc j, hη j, hd₂ j, hpos j]
-    · rw [add_assoc, one_add_one_eq_two, h1, h2]
-      linarith [hc j, hη' j, hpos j]
-    · rw [h2, h3]
-      linarith [hc j, hη j, hd₁ j, hpos j]
-  · intro x hx
-    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hx)
-    exact hdD j
+    · grind
+    · grind
+    grind
+  · grind
   · refine ⟨d j, Finset.mem_image_of_mem d (Finset.mem_Ico.2 ⟨hj, hjN⟩), fun t ht ↦ ?_⟩
     rw [h1, h2] at ht
     have : η j ≤ ε F := min_le_left _ _
@@ -163,12 +144,9 @@ theorem exists_strictMono_continuous_middleThirds {A B : ℝ} (hAB : A < B) {D :
     induction n with
     | zero =>
       intro i j hij
-      rw [ha0, ha0]
-      have : (i : ℝ) < j := Int.cast_lt.2 hij
-      gcongr
+      simp_all
     | succ n ih => exact has n ▸ hr₁ _ _ ih
-  have hthree : ∀ n j, a (n + 1) (3 * j) = a n j := fun n j ↦ by
-    rw [has, hr₂ _ _ (hmono n)]
+  have hthree : ∀ n j, a (n + 1) (3 * j) = a n j := by simp_all
   have hpow : ∀ m n j, a (n + m) (3 ^ m * j) = a n j := fun m n j ↦ by
     induction m with
     | zero => rw [pow_zero, one_mul, add_zero]
@@ -176,9 +154,7 @@ theorem exists_strictMono_continuous_middleThirds {A B : ℝ} (hAB : A < B) {D :
   have hstep : ∀ n j, a n (j + 1) - a n j ≤ (3 / 4) ^ n * (B - A) := fun n ↦ by
     induction n with
     | zero =>
-      intro j
-      rw [ha0, ha0, pow_zero, Int.cast_add, Int.cast_one]
-      linarith
+      grind
     | succ n ih =>
       rw [has, pow_succ', mul_assoc]
       exact hr₃ _ _ (hmono n) _ ih
@@ -190,8 +166,7 @@ theorem exists_strictMono_continuous_middleThirds {A B : ℝ} (hAB : A < B) {D :
     simp only
     rw [← hpow m n j, ← hpow n m k, Nat.add_comm m n, (hmono _).le_iff_le,
       div_le_div_iff₀ (hpos3 n) (hpos3 m), ← Int.cast_le (R := ℝ)]
-    push_cast
-    rw [mul_comm, mul_comm (3 ^ n : ℝ)]
+    grind
   have hden : ∀ x y, x < y → ∃ p : ℕ × ℤ, x < a p.1 p.2 ∧ a p.1 p.2 < y := by
     refine exists_between_of_steps_tendsto_zero hmono hstep ?_ (fun n x ↦ ?_) fun n x ↦ ?_
     · rw [← zero_mul (B - A)]
@@ -207,8 +182,7 @@ theorem exists_strictMono_continuous_middleThirds {A B : ℝ} (hAB : A < B) {D :
       rw [zero_add] at this
       rw [this, ha0]
       have := (div_lt_iff₀ hBA).1 (Int.lt_floor_add_one ((x - A) / (B - A)))
-      push_cast
-      linarith
+      grind
   have hden' : ∀ x y : ℝ, x < y →
       ∃ p : ℕ × ℤ, x < (p.2 : ℝ) / 3 ^ p.1 ∧ (p.2 : ℝ) / 3 ^ p.1 < y := by
     refine exists_between_of_steps_tendsto_zero (a := fun n j ↦ (j : ℝ) / 3 ^ n)
@@ -219,8 +193,7 @@ theorem exists_strictMono_continuous_middleThirds {A B : ℝ} (hAB : A < B) {D :
     · exact tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
     · exact ⟨⌊x * 3 ^ n⌋, (div_le_iff₀ (hpos3 n)).2 (Int.floor_le _)⟩
     · refine ⟨⌊x * 3 ^ n⌋ + 1, (lt_div_iff₀ (hpos3 n)).2 ?_⟩
-      push_cast
-      exact Int.lt_floor_add_one _
+      simp_all
   obtain ⟨h, hh, hhc, hhv⟩ := exists_strictMono_continuous_extension
     (α := fun p : ℕ × ℤ ↦ a p.1 p.2) (β := fun p ↦ (p.2 : ℝ) / 3 ^ p.1) hiff hden hden'
   refine ⟨h, hh, hhc, ?_, ?_, fun n ↦ ?_⟩
@@ -235,9 +208,7 @@ theorem exists_strictMono_continuous_middleThirds {A B : ℝ} (hAB : A < B) {D :
     refine ⟨d, hd, hdt t ⟨?_, ?_⟩⟩
     · rw [← has, ← hh.lt_iff_lt]
       refine (hhv (n + 1, 3 * ((k : ℕ) : ℤ) + 1)).trans_lt ?_
-      push_cast
-      exact hk₁
+      grind
     · rw [← has, ← hh.lt_iff_lt]
       refine lt_of_lt_of_eq ?_ (hhv (n + 1, 3 * ((k : ℕ) : ℤ) + 2)).symm
-      push_cast
-      exact hk₂
+      grind

@@ -50,8 +50,7 @@ theorem exists_isInducing_sphere_inter {E : Type*} [NormedAddCommGroup E] [Inner
     rw [mem_sphere_zero_iff_norm] at hx
     rw [mem_sphere, dist_eq_norm] at hxp
     have h := norm_sub_sq_real x p
-    rw [hx, hxp, hp] at h
-    linarith
+    grind
   have hρ : 0 < R ^ 2 - c ^ 2 / R ^ 2 := by
     rw [sub_pos, div_lt_iff₀ hR2]
     nlinarith
@@ -64,8 +63,7 @@ theorem exists_isInducing_sphere_inter {E : Type*} [NormedAddCommGroup E] [Inner
     have h : ‖(x : E) - (c / R ^ 2) • p‖ ^ 2 = R ^ 2 - c ^ 2 / R ^ 2 := by
       rw [norm_sub_sq_real, mem_sphere_zero_iff_norm.1 x.property.1, real_inner_smul_right,
         hinner x x.property, norm_smul, mul_pow, hp, Real.norm_eq_abs, sq_abs]
-      field_simp
-      ring
+      grind
     rw [mem_sphere_zero_iff_norm, ← h]
     exact (Real.sqrt_sq (norm_nonneg _)).symm
   exact ⟨_, Real.sqrt_pos.2 hρ, fun x => ⟨_, hnorm x⟩, IsInducing.codRestrict

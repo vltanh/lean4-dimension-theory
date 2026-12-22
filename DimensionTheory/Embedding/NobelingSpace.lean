@@ -55,8 +55,7 @@ theorem HasCoveringDimensionLE.exists_isEmbedding_ncard_rational_le {X : Type*} 
   have hℓ : ∀ τ, finrank ℝ (ℓ τ).direction ≤ n := fun τ => by
     rw [AffineSubspace.direction_mk']
     have := finrank_ker_coordProj τ.1.val
-    rw [τ.1.property] at this
-    lia
+    grind
   have : Nonempty T := by
     obtain ⟨s, -, hs⟩ := Finset.exists_subset_card_eq (n := n + 1)
       (s := (Finset.univ : Finset (Fin (2 * n + 1)))) (by rw [Finset.card_fin]; lia)

@@ -33,7 +33,6 @@ theorem isOpen_middleThirds (n : ℕ) : IsOpen (middleThirds n) :=
 middle thirds of level `N`. -/
 theorem mem_middleThirds_of_abs_sub_lt {N : ℕ} {c t : ℝ} {k : ℤ} (hc : 2 * 3 ^ N * c = 2 * k + 1)
     (ht : t ∈ Icc (0 : ℝ) 1) (h : |t - c| < 1 / (2 * 3 ^ (N + 1))) : t ∈ middleThirds N := by
-  have h3 : (0 : ℝ) < 3 ^ N := by positivity
   rw [lt_div_iff₀ (by positivity), pow_succ] at h
   obtain ⟨h₁, h₂⟩ := abs_lt.1 (show |2 * (3 ^ N * 3) * (t - c)| < 1 by
     rwa [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * (3 ^ N * 3)), mul_comm])
@@ -50,8 +49,7 @@ theorem mem_middleThirds_of_center {N n : ℕ} (hNn : N ≤ n) {c : ℝ} {k : �
     (Odd.pow (by decide)).mul (odd_two_mul_add_one k)
   refine mem_middleThirds_of_abs_sub_lt (k := p) ?_ hc01 (by rw [sub_self, abs_zero]; positivity)
   have : (3 : ℝ) ^ m * (2 * k + 1) = 2 * p + 1 := by exact_mod_cast hp
-  rw [← this, ← hc]
-  ring
+  grind
 
 /-- Between two different real numbers there are centers of middle thirds of arbitrarily high
 level. -/
@@ -69,11 +67,9 @@ theorem exists_center_between (N : ℕ) {u v : ℝ} (huv : u < v) :
   refine ⟨(2 * (⌊3 ^ n * u - 1 / 2⌋ + 1 : ℤ) + 1) / (2 * 3 ^ n), ⌊3 ^ n * u - 1 / 2⌋ + 1,
     mul_div_cancel₀ _ (by positivity), ?_, ?_⟩
   · rw [lt_div_iff₀ (by positivity)]
-    push_cast
-    linarith
+    grind
   · rw [div_lt_iff₀ (by positivity)]
-    push_cast
-    linarith
+    grind
 
 /-- The numbers of `[0, 1]` that avoid the open middle thirds of all levels `n ≥ N` have a dense
 complement. -/
@@ -107,7 +103,6 @@ theorem zeroDimensionalSpace_mengerCurve_center (N : ℕ) :
       x ∈ mengerCurve ∧ ∃ i, ∃ k : ℤ, 2 * 3 ^ N * x i = 2 * (k : ℝ) + 1} := by
   refine zeroDimensionalSpace_of_forall_exists_frontier_disjoint ?_
   rintro x ⟨hx, i₀, k₀, hk₀⟩ U hU
-  have h3 : (0 : ℝ) < 3 ^ N := by positivity
   obtain ⟨ε, hε, hεU⟩ := EuclideanSpace.exists_forall_abs_sub_lt hU
   -- a small box whose faces, except two, have coordinates outside the set of the previous lemmas
   let δ : ℝ := min ε (1 / (2 * 3 ^ (N + 1)))
@@ -116,8 +111,7 @@ theorem zeroDimensionalSpace_mengerCurve_center (N : ℕ) :
   choose a ha haδ hax using fun i => hD.exists_between (sub_lt_self (x i) hδ)
   choose b hb hxb hbδ using fun i => hD.exists_between (lt_add_of_pos_right (x i) hδ)
   have hbox : ∀ y : EuclideanSpace ℝ (Fin 3), (∀ i, y i ∈ Icc (a i) (b i)) →
-      ∀ i, |y i - x i| < δ := fun y hy i =>
-    abs_lt.2 ⟨by linarith [(hy i).1, haδ i], by linarith [(hy i).2, hbδ i]⟩
+      ∀ i, |y i - x i| < δ := by grind
   have hc : ∀ i, Continuous fun y : EuclideanSpace ℝ (Fin 3) => y i := fun i => by fun_prop
   have hVo : IsOpen {y : EuclideanSpace ℝ (Fin 3) | ∀ i, y i ∈ Ioo (a i) (b i)} := by
     simp only [ofPred_forall]
@@ -132,9 +126,7 @@ theorem zeroDimensionalSpace_mengerCurve_center (N : ℕ) :
       exact isClosed_iInter fun i => isClosed_Icc.preimage (hc i)
     refine hcl.closure_subset_iff.2 ?_ hyc
     exact fun z hz i => Ioo_subset_Icc_self (hz i)
-  have hyx : ∀ i, |x i - y i| < 1 / (2 * 3 ^ (N + 1)) := fun i => by
-    rw [abs_sub_comm]
-    exact (hbox y hyI i).trans_le (min_le_right _ _)
+  have hyx : ∀ i, |x i - y i| < 1 / (2 * 3 ^ (N + 1)) := fun i => by grind
   -- the coordinate of `y` that is a center is the one of `x`
   obtain rfl : i₀ = i := by
     by_contra hne
@@ -153,9 +145,7 @@ theorem zeroDimensionalSpace_mengerCurve_center (N : ℕ) :
   subst hkk
   refine hyV fun j => ?_
   by_cases hj : i₀ = j
-  · subst hj
-    rw [mul_left_cancel₀ (by positivity) (hk.trans hk₀.symm)]
-    exact ⟨hax i₀, hxb i₀⟩
+  · grind
   · have hyj := notMem_middleThirds_of_center hy hj hk
     refine ⟨(hyI j).1.lt_of_ne fun h => ha j ?_, (hyI j).2.lt_of_ne fun h => hb j ?_⟩
     · exact h ▸ ⟨hy.1 j, hyj⟩
@@ -188,11 +178,9 @@ theorem hasSmallInductiveDimensionLE_mengerCurve : HasSmallInductiveDimensionLE 
       fun i => ⟨_, mul_div_cancel₀ _ hp.ne'⟩, fun i => ⟨_, mul_div_cancel₀ _ hp.ne'⟩, rfl⟩,
       fun i => ⟨?_, ?_⟩, fun y hy => hεV _ fun i => ?_⟩
     · rw [div_lt_iff₀ hp]
-      push_cast
-      linarith [h₁ i]
+      grind
     · rw [lt_div_iff₀ hp]
-      push_cast
-      linarith [h₂ i]
+      grind
     · obtain ⟨hy₁, hy₂⟩ := hy i
       rw [div_lt_iff₀ hp] at hy₁
       rw [lt_div_iff₀ hp] at hy₂
@@ -240,10 +228,7 @@ theorem not_hasSmallInductiveDimensionLT_mengerCurve :
   have hf : ∀ t i, f t i = if i = 0 then (t 0 : ℝ) else 0 := fun _ _ => rfl
   have hmem : ∀ t, f t ∈ mengerCurve := fun t => by
     refine ⟨fun i => ?_, fun n i j hij hi hj => ?_⟩
-    · rw [hf]
-      split_ifs
-      · exact (t 0).property
-      · exact ⟨le_rfl, zero_le_one⟩
+    · grind
     · rw [hf] at hi hj
       split_ifs at hi hj with h₁ h₂
       · exact hij (h₁.trans h₂.symm)

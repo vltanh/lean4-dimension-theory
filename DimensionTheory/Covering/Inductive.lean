@@ -71,8 +71,7 @@ theorem HasCoveringDimensionLE.of_isClosed {X : Type*} [TopologicalSpace X] {n :
     (by rintro (_ | i); exacts [hF.isOpen_compl, hW i]) hc
   refine ⟨fun i => Subtype.val ⁻¹' V (some i), fun i => (hVo _).preimage continuous_subtypeVal,
     fun i x hx => ?_, eq_univ_of_forall fun x => ?_, fun s hs => ?_⟩
-  · rw [← hWU i]
-    exact hVU (some i) hx
+  · grind
   · obtain ⟨_ | i, hi⟩ := mem_iUnion.1 (hVc.ge (mem_univ (x : X)))
     · exact absurd x.property (hVU none hi)
     · exact mem_iUnion.2 ⟨i, hi⟩
@@ -123,11 +122,7 @@ theorem HasCoveringDimensionLE.exists_shrinking_on_iUnion {X : Type*} [Topologic
     | insert j t _ ih =>
       obtain ⟨V, hVo, hVU, hVc, hV⟩ := ih
       obtain ⟨W, hWo, hWV, hWc, hW⟩ := (h j).exists_shrinking_on (hF j) hVo hVc
-      refine ⟨W, hWo, fun i => (hWV i).trans (hVU i), hWc, fun s hs l hl x hx => ?_⟩
-      rcases Finset.mem_insert.1 hl with rfl | hl
-      · exact hW s hs x hx
-      · obtain ⟨i, hi, hxi⟩ := hV s hs l hl x hx
-        exact ⟨i, hi, fun h' => hxi (hWV i h')⟩
+      grind [mem_iUnion]
   obtain ⟨V, hVo, hVU, hVc, hV⟩ := key Finset.univ
   exact ⟨V, hVo, hVU, hVc, fun s hs j => hV s hs j (Finset.mem_univ j)⟩
 
@@ -218,11 +213,7 @@ theorem HasSmallInductiveDimensionLT.hasCoveringDimensionLE {X : Type*} [MetricS
     (hb.isOpen (hBb _)).sdiff (isClosed_iUnion_of_finite fun _ => isClosed_closure)
   have hCd : ∀ i j, i < j → ∀ x, x ∈ C i → x ∉ C j := fun i j hij x hi hj =>
     hj.2 (mem_iUnion.2 ⟨⟨i, hij⟩, subset_closure hi.1⟩)
-  have hCd' : ∀ i j x, x ∈ C i → x ∈ C j → i = j := fun i j x hi hj => by
-    rcases lt_trichotomy i j with hij | hij | hij
-    · exact absurd hj (hCd i j hij x hi)
-    · exact hij
-    · exact absurd hi (hCd j i hij x hj)
+  have hCd' : ∀ i j x, x ∈ C i → x ∈ C j → i = j := fun i j x hi hj => by grind
   refine ⟨fun i => W i ∪ ⋃ j : {j // φ (c j) = i}, C j,
     fun i => (hWo i).union (isOpen_iUnion fun _ => hCo _), fun i => ?_,
     eq_univ_of_forall fun x => ?_, fun s hs => eq_empty_of_forall_notMem fun x hx => ?_⟩
@@ -240,12 +231,8 @@ theorem HasSmallInductiveDimensionLT.hasCoveringDimensionLE {X : Type*} [MetricS
       · by_contra hxj
         exact hxF j ⟨hj, by rwa [(hb.isOpen (hBb _)).interior_eq]⟩
       · rw [mem_iUnion]
-        rintro ⟨⟨i, hi⟩, hxi⟩
-        exact hmin i hxi hi
+        grind
   · rw [mem_iInter₂] at hx
     obtain ⟨i, his, hxi⟩ := hW s (Nat.lt_of_succ_lt hs) x
     obtain ⟨i', his', hxi'⟩ := hW (s.erase i) (by rw [Finset.card_erase_of_mem his]; omega) x
-    rw [Finset.mem_erase] at his'
-    obtain ⟨⟨j, hj⟩, hxj⟩ := mem_iUnion.1 ((hx i his).resolve_left hxi)
-    obtain ⟨⟨j', hj'⟩, hxj'⟩ := mem_iUnion.1 ((hx i' his'.2).resolve_left hxi')
-    exact his'.1 (by rw [← hj, ← hj', hCd' j j' x hxj hxj'])
+    grind [mem_iUnion]

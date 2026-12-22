@@ -62,18 +62,18 @@ their source and which do not.
 | --- | --- | --- |
 | A space has covering dimension at most `n` if and only if every finite open cover has a finite open refinement that covers the space and of which more than `n + 1` different members never have a common point | [`hasCoveringDimensionLE_iff_exists_refinement`](DimensionTheory/Covering/Refinement.lean#L36) | Čech 1933 (the definition); Engelking, Proposition 1.6.9 |
 | A closed subspace of a space of covering dimension at most `n` has covering dimension at most `n` | [`HasCoveringDimensionLE.of_isClosed`](DimensionTheory/Covering/Inductive.lean#L58) | standard |
-| A space that is the union of finitely many closed subspaces of covering dimension at most `n` has covering dimension at most `n` | [`HasCoveringDimensionLE.of_iUnion_isClosed`](DimensionTheory/Covering/Inductive.lean#L136) | Čech 1933, for countably many in a normal space |
-| A compact metric space `X` with `ind X ≤ n` has covering dimension at most `n` | [`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`](DimensionTheory/Covering/Inductive.lean#L171) | Menger 1924, Urysohn 1926; proof as in Menger 1929, pp. 428–430 |
+| A space that is the union of finitely many closed subspaces of covering dimension at most `n` has covering dimension at most `n` | [`HasCoveringDimensionLE.of_iUnion_isClosed`](DimensionTheory/Covering/Inductive.lean#L131) | Čech 1933, for countably many in a normal space |
+| A compact metric space `X` with `ind X ≤ n` has covering dimension at most `n` | [`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`](DimensionTheory/Covering/Inductive.lean#L166) | Menger 1924, Urysohn 1926; proof as in Menger 1929, pp. 428–430 |
 
 ### The cube and Euclidean space
 
 | Theorem | Lean | Source |
 | --- | --- | --- |
-| If `f : I^ι → ℝ^ι` is continuous, `ι` finite, with `f_j ≤ 0` on the face `x_j = 0` and `f_j ≥ 0` on the face `x_j = 1` for every `j`, then `f` has a zero (Poincaré–Miranda) | [`exists_eq_zero_of_nonpos_of_nonneg`](DimensionTheory/Euclidean/PoincareMiranda.lean#L379) | Poincaré, Miranda |
-| If every point of the grid `{0, …, m}^ι` has a label `0` or `1` for each `j`, which is `0` on the face `x_j = 0` and `1` on the face `x_j = m`, then in some cell of the grid every label takes both values | [`PoincareMiranda.exists_cell`](DimensionTheory/Euclidean/PoincareMiranda.lean#L294) | see [Method](#method) |
-| The cube `Iⁿ` has covering dimension at most `m` if and only if `n ≤ m` | [`hasCoveringDimensionLE_cube_iff`](DimensionTheory/Euclidean/Dimension.lean#L160) | Lebesgue 1911, 1921; Brouwer 1913 |
-| `ind ℝⁿ = n` | [`smallInductiveDimension_euclideanSpace`](DimensionTheory/Euclidean/Dimension.lean#L146) | Menger 1924; Urysohn 1925 |
-| `ind Iⁿ = n` | [`smallInductiveDimension_cube`](DimensionTheory/Euclidean/Dimension.lean#L153) | the same |
+| If `f : I^ι → ℝ^ι` is continuous, `ι` finite, with `f_j ≤ 0` on the face `x_j = 0` and `f_j ≥ 0` on the face `x_j = 1` for every `j`, then `f` has a zero (Poincaré–Miranda) | [`exists_eq_zero_of_nonpos_of_nonneg`](DimensionTheory/Euclidean/PoincareMiranda.lean#L308) | Poincaré, Miranda |
+| If every point of the grid `{0, …, m}^ι` has a label `0` or `1` for each `j`, which is `0` on the face `x_j = 0` and `1` on the face `x_j = m`, then in some cell of the grid every label takes both values | [`PoincareMiranda.exists_cell`](DimensionTheory/Euclidean/PoincareMiranda.lean#L227) | see [Method](#method) |
+| The cube `Iⁿ` has covering dimension at most `m` if and only if `n ≤ m` | [`hasCoveringDimensionLE_cube_iff`](DimensionTheory/Euclidean/Dimension.lean#L158) | Lebesgue 1911, 1921; Brouwer 1913 |
+| `ind ℝⁿ = n` | [`smallInductiveDimension_euclideanSpace`](DimensionTheory/Euclidean/Dimension.lean#L144) | Menger 1924; Urysohn 1925 |
+| `ind Iⁿ = n` | [`smallInductiveDimension_cube`](DimensionTheory/Euclidean/Dimension.lean#L151) | the same |
 
 ### Embeddings in Euclidean space
 
@@ -81,18 +81,18 @@ their source and which do not.
 
 | Theorem | Lean | Source |
 | --- | --- | --- |
-| Let `E` be a real normed space of finite dimension at least `2n + 1`, and `L_0, L_1, …` affine subspaces of `E` of dimension at most `n`. The embeddings of `X` in `E` whose image meets no `L_i` are dense in the space `C(X, E)` with the uniform distance | [`HasCoveringDimensionLE.dense_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L166) | Hurewicz 1933; Engelking, Theorems 1.11.4 and 1.11.5 |
-| For affine subspaces `L_0, L_1, …` of `ℝ^(2n+1)` of dimension at most `n`, `X` embeds in `ℝ^(2n+1)` with an image that meets no `L_i` | [`HasCoveringDimensionLE.exists_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L195) | Menger 1926, without the subspaces; Nöbeling 1931, for the planes on which `n + 1` coordinates have given rational values |
+| Let `E` be a real normed space of finite dimension at least `2n + 1`, and `L_0, L_1, …` affine subspaces of `E` of dimension at most `n`. The embeddings of `X` in `E` whose image meets no `L_i` are dense in the space `C(X, E)` with the uniform distance | [`HasCoveringDimensionLE.dense_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L160) | Hurewicz 1933; Engelking, Theorems 1.11.4 and 1.11.5 |
+| For affine subspaces `L_0, L_1, …` of `ℝ^(2n+1)` of dimension at most `n`, `X` embeds in `ℝ^(2n+1)` with an image that meets no `L_i` | [`HasCoveringDimensionLE.exists_isEmbedding_forall_notMem`](DimensionTheory/Embedding/Nobeling.lean#L189) | Menger 1926, without the subspaces; Nöbeling 1931, for the planes on which `n + 1` coordinates have given rational values |
 | `X` embeds in Nöbeling's space, the set of the points of `ℝ^(2n+1)` that have at most `n` rational coordinates | [`HasCoveringDimensionLE.exists_isEmbedding_ncard_rational_le`](DimensionTheory/Embedding/NobelingSpace.lean#L46) | Nöbeling 1931 |
 
 ### The Menger sponge
 
 | Theorem | Lean | Source |
 | --- | --- | --- |
-| A point of `ℝ³` lies in the sponge if and only if its coordinates have ternary expansions with at most one digit `1` at every place | [`mem_mengerCurve_iff_exists_digits`](DimensionTheory/Sponge/Digits.lean#L150) | Menger 1926 (the construction) |
-| The sponge is compact | [`isCompact_mengerCurve`](DimensionTheory/Sponge/Dimension.lean#L268) | Menger 1926 |
-| `ind mengerCurve = 1` | [`smallInductiveDimension_mengerCurve`](DimensionTheory/Sponge/Dimension.lean#L263) | Menger 1926 |
-| Every compact metric space of covering dimension at most `1` embeds in the sponge | [`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`](DimensionTheory/Embedding/MengerSponge.lean#L97) | Menger 1926 |
+| A point of `ℝ³` lies in the sponge if and only if its coordinates have ternary expansions with at most one digit `1` at every place | [`mem_mengerCurve_iff_exists_digits`](DimensionTheory/Sponge/Digits.lean#L142) | Menger 1926 (the construction) |
+| The sponge is compact | [`isCompact_mengerCurve`](DimensionTheory/Sponge/Dimension.lean#L253) | Menger 1926 |
+| `ind mengerCurve = 1` | [`smallInductiveDimension_mengerCurve`](DimensionTheory/Sponge/Dimension.lean#L248) | Menger 1926 |
+| Every compact metric space of covering dimension at most `1` embeds in the sponge | [`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`](DimensionTheory/Embedding/MengerSponge.lean#L95) | Menger 1926 |
 | A compact metric space has covering dimension at most `1` if and only if it embeds in the sponge | [`hasCoveringDimensionLE_one_iff_exists_isEmbedding_mengerCurve`](DimensionTheory/Sponge/Universal.lean#L23) | the two theorems above |
 
 ### Zero-dimensional spaces and the Hilbert space
@@ -104,7 +104,7 @@ A space is zero-dimensional here if it has a base of sets that are open and clos
 | --- | --- | --- |
 | A zero-dimensional second countable `T₀` space embeds in the Cantor space `ℕ → Bool` | [`exists_isEmbedding_nat_bool`](DimensionTheory/ZeroDimensional/Cantor.lean#L32) | Sierpiński 1921; Engelking, Theorem 1.3.15 |
 | It embeds in every uncountable Polish space | [`exists_isEmbedding_of_not_countable`](DimensionTheory/ZeroDimensional/Cantor.lean#L51) | the theorem above, and Mathlib's perfect set theorem |
-| A set of real numbers whose complement is dense is zero-dimensional | [`Real.zeroDimensionalSpace_of_dense_compl`](DimensionTheory/ZeroDimensional/Basic.lean#L62) | standard |
+| A set of real numbers whose complement is dense is zero-dimensional | [`Real.zeroDimensionalSpace_of_dense_compl`](DimensionTheory/ZeroDimensional/Basic.lean#L52) | standard |
 | The Hilbert cube `I^ℕ` embeds in `ℓ²` | [`exists_isEmbedding_hilbertCube_l2`](DimensionTheory/Embedding/HilbertCube.lean#L46) | standard |
 | Every separable metric space embeds in `ℓ²` | [`exists_isEmbedding_l2`](DimensionTheory/Embedding/HilbertCube.lean#L76) | Urysohn 1924 |
 

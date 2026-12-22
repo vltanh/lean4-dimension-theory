@@ -84,8 +84,7 @@ theorem eq_one_of_ofDigits_mem_middleThirds {d : ℕ → Fin 3} {n : ℕ}
   have h₂ : (3 * K + (d n : ℕ) : ℝ) < 3 * k + 2 := by linarith
   have h₁' : 3 * k + 1 < 3 * K + ((d n : ℕ) : ℤ) + 1 := by exact_mod_cast h₁
   have h₂' : 3 * K + ((d n : ℕ) : ℤ) < 3 * k + 2 := by exact_mod_cast h₂
-  have := (d n).isLt
-  exact Fin.ext (by simp only [Fin.val_one]; lia)
+  grind
 
 /-- Every number `t` of `[0, 1]` has a ternary expansion of which the digit `n` is `1` only if `t`
 lies in the open middle thirds of level `n`. With the remainder `s` (at first `s = t`), the next
@@ -113,9 +112,7 @@ theorem exists_ofDigits_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
       rw [Finset.sum_range_succ, hs, add_assoc]
       refine ih.trans (congrArg _ ?_)
       rw [ofDigitsTerm, pow_succ]
-      push_cast
-      field_simp
-      ring
+      grind
   refine ⟨fun n => δ (s n), ?_, fun n hn => ?_⟩
   · have hle : ∀ n : ℕ, |t - ofDigits fun n => δ (s n)| ≤ (1 / 3 : ℝ) ^ n := fun n => by
       rw [ofDigits_eq_sum_add_ofDigits _ n]
@@ -137,12 +134,7 @@ theorem exists_ofDigits_eq {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
       rw [mul_add, hK, mul_inv_cancel_left₀ (by positivity)]
       ring
     refine (mem_middleThirds_iff ht).2 ⟨K, ?_⟩
-    rw [h3]
-    simp only [δ] at hn
-    split_ifs at hn with h h'
-    · exact absurd hn (by decide)
-    · constructor <;> linarith
-    · exact absurd hn (by decide)
+    grind
 
 /-- **The Menger sponge in ternary digits.** A point of `ℝ³` lies in the Menger sponge if and only
 if its coordinates have ternary expansions `0.d₀d₁d₂…` (`Real.ofDigits`) such that at every place

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.DenselyOrdered
@@ -24,17 +25,6 @@ open Set Topology TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- An open set whose frontier misses `S` has a clopen trace on the subspace `S`. -/
-theorem IsOpen.isClopen_preimage_val_of_disjoint_frontier {S V : Set X} (hV : IsOpen V)
-    (h : Disjoint (frontier V) S) : IsClopen ((↑) ⁻¹' V : Set S) := by
-  refine ⟨?_, hV.preimage continuous_subtypeVal⟩
-  have : ((↑) ⁻¹' V : Set S) = (↑) ⁻¹' closure V := by
-    refine Subset.antisymm (preimage_mono subset_closure) fun x hx => ?_
-    by_contra hxV
-    exact disjoint_left.1 h (hV.frontier_eq ▸ ⟨hx, hxV⟩) x.property
-  rw [this]
-  exact isClosed_closure.preimage continuous_subtypeVal
-
 /-- A set `S` is zero-dimensional as a subspace when every point of `S` has arbitrarily small open
 neighborhoods in the whole space whose frontiers miss `S`. -/
 theorem zeroDimensionalSpace_of_forall_exists_frontier_disjoint {S : Set X}
@@ -45,7 +35,7 @@ theorem zeroDimensionalSpace_of_forall_exists_frontier_disjoint {S : Set X}
     Filter.mem_of_superset (hW.isOpen.mem_nhds hxW) hWN⟩⟩
   obtain ⟨U, hU, hUN⟩ := (mem_nhds_subtype S x N).1 hN
   obtain ⟨V, hVo, hxV, hVU, hd⟩ := h x x.property U hU
-  exact ⟨_, ⟨hVo.isClopen_preimage_val_of_disjoint_frontier hd, hxV⟩,
+  exact ⟨_, ⟨isClopen_preimage_val hVo hd, hxV⟩,
     (preimage_mono hVU).trans hUN⟩
 
 /-- A set that misses the frontiers of the members of a base of the space is zero-dimensional as a
@@ -67,5 +57,4 @@ theorem Real.zeroDimensionalSpace_of_dense_compl {S : Set ℝ} (hS : Dense Sᶜ)
   obtain ⟨b, hbS, hxb, hbv⟩ := hS.exists_between hxv
   refine ⟨Ioo a b, isOpen_Ioo, ⟨hax, hxb⟩, (Ioo_subset_Ioo hua.le hbv.le).trans huv, ?_⟩
   rw [frontier_Ioo (hax.trans hxb), disjoint_left]
-  rintro y (rfl | rfl)
-  exacts [haS, hbS]
+  grind

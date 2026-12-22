@@ -47,9 +47,7 @@ theorem exists_notMem_affineSpan {ι κ : Type*} [Fintype ι] [Finite κ] (p : �
   have hspan : ∀ t : Finset κ, t.card ≤ Fintype.card ι → affineSpan ℝ (p '' t) ≠ ⊤ := by
     intro t ht htop
     rcases Nat.eq_zero_or_pos t.card with h0 | hpos
-    · rw [Finset.card_eq_zero.1 h0, Finset.coe_empty, image_empty,
-        AffineSubspace.span_empty] at htop
-      exact AffineSubspace.bot_ne_top ℝ _ _ htop
+    · simp_all
     · obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hpos.ne'
       have h1 := finrank_vectorSpan_image_finset_le ℝ p t hm
       rw [← direction_affineSpan, Finset.coe_image, htop,
@@ -62,8 +60,7 @@ theorem exists_notMem_affineSpan {ι κ : Type*} [Fintype ι] [Finite κ] (p : �
     simp [Real.volume_pi_Ioo]
   by_contra! hc
   refine one_ne_zero (hcube.symm.trans (measure_mono_null (fun y hy => ?_) hnull))
-  obtain ⟨t, ht, hyt⟩ := hc y fun j => hy j (mem_univ j)
-  exact mem_iUnion.2 ⟨⟨t, ht⟩, hyt⟩
+  simp_all
 
 /-- **The Lebesgue covering theorem.** The cube `[0, 1]^(n+1)` does not have covering dimension at
 most `n`. -/
@@ -100,8 +97,7 @@ theorem not_hasCoveringDimensionLE_cube (n : ℕ) :
         rw [Bool.not_eq_false] at h'
         exact mem_iInter.1 (hVU ε hε) j (by simp [h', hj])
       refine mul_nonpos_of_nonneg_of_nonpos (hφ0 ε x) ?_
-      simp only [p, this, Bool.false_eq_true, ite_false]
-      linarith [(hy01 j).1]
+      grind
     · rw [hφzero ε x hε, zero_mul]
   have hf1 : ∀ x j, x j = 1 → 0 ≤ ∑ ε, φ ε x * (p ε j - y j) := fun x j hj => by
     refine Finset.sum_nonneg fun ε _ => ?_
@@ -111,8 +107,7 @@ theorem not_hasCoveringDimensionLE_cube (n : ℕ) :
         rw [Bool.not_eq_true] at h'
         exact mem_iInter.1 (hVU ε hε) j (by simp [h', hj])
       refine mul_nonneg (hφ0 ε x) ?_
-      simp only [p, this, ite_true]
-      linarith [(hy01 j).2]
+      grind
     · rw [hφzero ε x hε, zero_mul]
   obtain ⟨x, hx⟩ := exists_eq_zero_of_nonpos_of_nonneg
     (f := fun x j => ∑ ε, φ ε x * (p ε j - y j))

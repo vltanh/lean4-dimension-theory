@@ -63,10 +63,8 @@ theorem HasCoveringDimensionLE.exists_isEmbedding_not_two_rational {X : Type*} [
   by_cases hli : l = i
   · rw [ite_eq_right (hli ▸ hki.symm), ite_eq_left hli, hli, hr, mul_zero, sub_self]
   · by_cases hlj : l = j
-    · rw [ite_eq_right (hlj ▸ hkj.symm), ite_eq_right hli, ite_eq_left hlj, hlj, hs, mul_zero,
-        sub_self]
-    · rw [ite_eq_left (hk l hli hlj), ite_eq_right hli, ite_eq_right hlj, hk l hli hlj, mul_one,
-        Rat.cast_zero, sub_zero]
+    · grind
+    simp_all
 
 /-- If no point of a compact set in `ℝ³` has two rational coordinates, then for every finite set `F`
 of rational numbers there is an `ε > 0` such that no point of the compact set has two coordinates at
@@ -118,13 +116,8 @@ theorem HasCoveringDimensionLE.exists_isEmbedding_mengerCurve {X : Type*} [Metri
     · exact hg0 ▸ hg.monotone (hfC x i).1
     · exact hg1 ▸ hg.monotone (hfC x i).2
     · obtain ⟨F, hFD, hF⟩ := hgF n
-      obtain ⟨r, hr, hri⟩ := hF _ hi
-      obtain ⟨s, hs, hsj⟩ := hF _ hj
-      exact hεF F hFD i j hij r hr s hs x hri hsj
-  have hcont : Continuous fun x ↦ (⟨_, hmem x⟩ : mengerCurve) := by
-    refine Continuous.subtype_mk ?_ _
-    have := hf.continuous
-    fun_prop
+      grind
+  have hcont : Continuous fun x ↦ (⟨_, hmem x⟩ : mengerCurve) := by fun_prop
   refine ⟨_, (hcont.isClosedEmbedding fun x y hxy ↦ hf.injective ?_).isEmbedding⟩
   ext i
   exact hg.injective (congrFun (congrArg WithLp.ofLp (congrArg Subtype.val hxy)) i)

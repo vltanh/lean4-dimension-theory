@@ -56,17 +56,10 @@ theorem sum_offDiag_eq_zero (J : Finset ι) (f : ι → ι → ZMod 2) (hf : ∀
     ∑ a ∈ J, ∑ b ∈ J.erase a, f a b = 0 := by
   rw [Finset.sum_sigma']
   refine Finset.sum_involution (fun p _ => ⟨p.2, p.1⟩) ?_ ?_ ?_ ?_
-  · rintro ⟨a, b⟩ _
-    simp only [hf b a]
-    exact CharTwo.add_self_eq_zero _
-  · rintro ⟨a, b⟩ h _ h'
-    simp only [mem_sigma, mem_erase] at h
-    exact h.2.1 (congrArg Sigma.fst h')
-  · rintro ⟨a, b⟩ h
-    simp only [mem_sigma, mem_erase] at h ⊢
-    exact ⟨h.2.2, Ne.symm h.2.1, h.1⟩
-  · rintro ⟨a, b⟩ _
-    rfl
+  · grind
+  · grind
+  · grind
+  grind
 
 /-- The sums over paths form a cocycle: the faces of a cell of one dimension more add up to zero. -/
 theorem sum_pathSum_eq_zero (l : List ι) (J : Finset ι) (x : ι → ℕ) :
@@ -90,21 +83,12 @@ theorem sum_pathSum_eq_zero (l : List ι) (J : Finset ι) (x : ι → ℕ) :
       rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun b _ => ?_
       rw [Finset.erase_right_comm (a := b) (b := a), add_right_comm x (Pi.single b 1)]
-      generalize lab j (x + Pi.single a 1 + Pi.single b 1) = p
-      generalize lab j (x + Pi.single a 1) = q
-      generalize lab j (x + Pi.single b 1) = r
-      generalize lab j x = s
-      generalize pathSum lab l _ (x + Pi.single a 1 + Pi.single b 1) = t
-      generalize pathSum lab l _ (x + Pi.single b 1) = u
-      have h2 : ∀ z : ZMod 2, z + z = 0 := CharTwo.add_self_eq_zero
-      linear_combination -(h2 ((r + s) * t))
+      grind
     rw [Finset.sum_congr rfl key, Finset.sum_add_distrib, sum_offDiag_eq_zero, zero_add]
     · rw [Finset.sum_comm' (t' := J) (s' := fun b => J.erase b)]
       · refine Finset.sum_eq_zero fun b _ => ?_
         rw [← Finset.mul_sum, ih, mul_zero]
-      · intro a b
-        simp only [mem_erase]
-        tauto
+      grind
     · intro a b
       rw [Finset.erase_right_comm (a := a) (b := b), add_right_comm x (Pi.single a 1)]
       ring
@@ -119,10 +103,7 @@ theorem pathSum_cons_eq (j : ι) (l : List ι) (J : Finset ι) (x : ι → ℕ) 
         lab j x * pathSum lab l (J.erase a) x =
       (lab j (x + Pi.single a 1) + lab j x) * pathSum lab l (J.erase a) (x + Pi.single a 1) +
         lab j x * (pathSum lab l (J.erase a) (x + Pi.single a 1) +
-          pathSum lab l (J.erase a) x) := by
-    intro a _
-    have h2 : ∀ z : ZMod 2, z + z = 0 := CharTwo.add_self_eq_zero
-    linear_combination -(h2 (lab j x * pathSum lab l (J.erase a) (x + Pi.single a 1)))
+          pathSum lab l (J.erase a) x) := by grind
   rw [Finset.sum_congr rfl h, Finset.sum_add_distrib, ← Finset.mul_sum, sum_pathSum_eq_zero,
     mul_zero, add_zero, pathSum]
 
@@ -136,13 +117,7 @@ theorem pathSum_eq_zero {a : ι} {l : List ι} (ha : a ∈ l) {J : Finset ι} (h
     refine Finset.sum_eq_zero fun b hb => ?_
     have hba : b ≠ a := fun h => haJ (h ▸ hb)
     have hxa : (x + Pi.single b 1 : ι → ℕ) a = x a := by simp [Pi.single_eq_of_ne hba.symm]
-    by_cases hj : j = a
-    · subst hj
-      rw [hx _ hxa, CharTwo.add_self_eq_zero, zero_mul]
-    · rw [ih ((List.mem_cons.1 ha).resolve_left (Ne.symm hj)) (fun h => haJ (mem_of_mem_erase h)),
-        mul_zero]
-      intro y hy
-      rw [hx y (hy.trans hxa), hx _ hxa]
+    grind
 
 /-- If the sum over the paths of a cell is not zero, every label of the list jumps in the cell. -/
 theorem exists_jump {l : List ι} {J : Finset ι} {x : ι → ℕ} (h : pathSum lab l J x ≠ 0) {j : ι}
@@ -156,31 +131,10 @@ theorem exists_jump {l : List ι} {J : Finset ι} {x : ι → ℕ} (h : pathSum 
     have hstep : ∀ i, (x + Pi.single a 1 : ι → ℕ) i = x i + if i = a then 1 else 0 := fun i => by
       simp [Pi.single_apply]
     by_cases hk : j = k
-    · subst hk
-      refine ⟨x + Pi.single a 1, x, fun i => ?_, fun i => ⟨le_rfl, Nat.le_add_right _ _⟩, ?_⟩
-      · rw [hstep]
-        by_cases hi : i = a
-        · simp [hi, haJ]
-        · simp [hi]
-      · intro h'
-        rw [h', CharTwo.add_self_eq_zero, zero_mul] at ha
-        exact ha rfl
+    · grind
     · obtain ⟨u, v, hu, hv, huv⟩ :=
         ih (right_ne_zero_of_mul ha) ((List.mem_cons.1 hj).resolve_left hk)
-      have aux : ∀ w : ι → ℕ, (∀ i, (x + Pi.single a 1 : ι → ℕ) i ≤ w i ∧
-          w i ≤ (x + Pi.single a 1 : ι → ℕ) i + if i ∈ J.erase a then 1 else 0) →
-          ∀ i, x i ≤ w i ∧ w i ≤ x i + if i ∈ J then 1 else 0 := by
-        intro w hw i
-        have := hw i
-        rw [hstep] at this
-        by_cases hi : i = a
-        · subst hi
-          simp only [haJ, mem_erase, ne_eq, not_true_eq_false, false_and, ite_true,
-            ite_false] at this ⊢
-          omega
-        · simp only [hi, mem_erase, ne_eq, not_false_eq_true, true_and, ite_false] at this ⊢
-          omega
-      exact ⟨u, v, aux u hu, aux v hv, huv⟩
+      grind
 
 section Box
 
@@ -194,8 +148,7 @@ def box (J : Finset ι) : Finset (ι → ℕ) :=
 theorem mem_box {J : Finset ι} {x : ι → ℕ} :
     x ∈ box m J ↔ ∀ a, if a ∈ J then x a < m else x a = m := by
   simp only [box, Fintype.mem_piFinset]
-  refine forall_congr' fun a => ?_
-  split_ifs <;> simp
+  grind
 
 /-- Telescoping in the direction `a`. -/
 theorem sum_box {J : Finset ι} {a : ι} (ha : a ∈ J) (h : (ι → ℕ) → ZMod 2) :
@@ -209,24 +162,15 @@ theorem sum_box {J : Finset ι} {a : ι} (ha : a ∈ J) (h : (ι → ℕ) → ZM
     · intro x hx
       rw [mem_box] at hx
       simp only [mem_product, mem_box, mem_range]
-      refine ⟨fun b => ?_, by simpa [ha] using hx a⟩
-      by_cases hb : b = a
-      · simp [hb]
-      · simpa [hb] using hx b
+      grind
     · rintro ⟨x, t⟩ hx
       simp only [mem_product, mem_box, mem_range] at hx ⊢
-      intro b
-      by_cases hb : b = a
-      · subst hb
-        simpa [ha] using hx.2
-      · simpa [hb] using hx.1 b
-    · intro x _
-      simp
+      grind
+    · grind
     · rintro ⟨x, t⟩ hx
       simp only [mem_product, mem_box, mem_range] at hx
       have := hx.1 a
-      simp only [mem_erase, ne_eq, not_true_eq_false, false_and, ite_false] at this
-      simp [← this]
+      simp_all
     · intro x _
       congr 2
       · ext b
@@ -249,9 +193,7 @@ theorem sum_box_pathSum (h0 : ∀ j x, x j = 0 → lab j x = 0) (h1 : ∀ j x, x
     ∑ x ∈ box m J, pathSum lab l J x = 1 := by
   induction l generalizing J with
   | nil =>
-    have hJ0 : J = ∅ := by
-      ext a
-      simp [← hJ a]
+    have hJ0 : J = ∅ := by grind
     have : box m J = {fun _ => m} := by
       ext x
       simp [mem_box, hJ0, funext_iff]
@@ -267,13 +209,7 @@ theorem sum_box_pathSum (h0 : ∀ j x, x j = 0 → lab j x = 0) (h1 : ∀ j x, x
       · refine Finset.sum_congr rfl fun x hx => ?_
         have hxj : x j = m := by simpa using (mem_box m).1 hx j
         rw [h1 j x hxj, h0 j (Function.update x j 0) (by simp), one_mul, zero_mul, add_zero]
-      · intro a
-        rw [mem_erase, ← hJ a, List.mem_cons]
-        constructor
-        · rintro h
-          exact ⟨fun h' => hl.1 (h' ▸ h), Or.inr h⟩
-        · rintro ⟨h, h'⟩
-          exact h'.resolve_left h
+      grind
     · intro a ha
       rw [mem_erase] at ha
       have hal : a ∈ l := (List.mem_cons.1 ((hJ a).2 ha.2)).resolve_left ha.1
@@ -282,11 +218,8 @@ theorem sum_box_pathSum (h0 : ∀ j x, x j = 0 → lab j x = 0) (h1 : ∀ j x, x
       have hxa : x a = m := by simpa using (mem_box m).1 hx a
       rw [pathSum_eq_zero lab hal (notMem_erase a J), pathSum_eq_zero lab hal (notMem_erase a J)]
       · simp
-      · intro y hy
-        rw [Function.update_self] at hy
-        rw [h0 a y hy, h0 a _ (Function.update_self ..)]
-      · intro y hy
-        rw [h1 a y (hy.trans hxa), h1 a x hxa]
+      · grind
+      grind
 
 omit [DecidableEq ι] [Fintype ι] in
 /-- The discrete Poincaré–Miranda theorem: if the label `j` is `0` on the face `x j = 0` and `1` on
@@ -332,8 +265,7 @@ theorem dist_gridPoint_le {m : ℕ} {x u : ι → ℕ}
   have h2 : (u i : ℝ) ≤ x i + 1 := by exact_mod_cast (hu i).2
   rw [NNReal.coe_one, one_mul, Real.dist_eq, ← sub_div, abs_div, Nat.abs_cast]
   gcongr
-  rw [abs_le]
-  constructor <;> linarith
+  grind
 
 /-- Under the hypotheses of the Poincaré–Miranda theorem the map takes arbitrarily small values. -/
 theorem exists_dist_le {f : (ι → unitInterval) → ι → ℝ} (hf : Continuous f)
@@ -355,14 +287,11 @@ theorem exists_dist_le {f : (ι → unitInterval) → ι → ℝ} (hf : Continuo
   have hfu : f (gridPoint m u) j ≤ 0 := by
     by_cases huj : u j = 0
     · exact h0 _ j (by simp [gridPoint, huj])
-    · by_contra h
-      have : u j = m ∨ 0 ≤ f (gridPoint m u) j := Or.inr (not_le.1 h).le
-      simp [lab, huj, this] at hu0
+    grind
   have hfv : 0 ≤ f (gridPoint m v) j := by
     by_cases hvm : v j = m
     · exact h1 _ j (by simp [gridPoint, hvm, hm0])
-    · by_contra h
-      simp [lab, hvm, h] at hv1
+    grind
   have hxu := (dist_le_pi_dist _ _ j).trans (hδf ((dist_gridPoint_le hu).trans_lt hmδ)).le
   have hxv := (dist_le_pi_dist _ _ j).trans (hδf ((dist_gridPoint_le hv).trans_lt hmδ)).le
   rw [Real.dist_eq, abs_le] at hxu hxv

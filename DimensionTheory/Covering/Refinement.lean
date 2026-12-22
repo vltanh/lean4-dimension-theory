@@ -58,16 +58,12 @@ theorem hasCoveringDimensionLE_iff_exists_refinement :
     refine ⟨fun i => ⋃ (V : Set X) (hV : V ∈ 𝒱) (_ : φ V hV = i), V, fun i => ?_, fun i => ?_,
       eq_univ_of_forall fun x => ?_, fun s hs => eq_empty_of_forall_notMem fun x hx => ?_⟩
     · exact isOpen_iUnion fun V => isOpen_iUnion fun hV => isOpen_iUnion fun _ => hVo V hV
-    · refine iUnion_subset fun V => iUnion_subset fun hV => iUnion_subset ?_
-      rintro rfl
-      exact hφ V hV
+    · aesop
     · obtain ⟨V, hV, hxV⟩ := mem_sUnion.1 (hVc.ge (mem_univ x))
       exact mem_iUnion.2 ⟨φ V hV, mem_iUnion₂.2 ⟨V, hV, mem_iUnion.2 ⟨rfl, hxV⟩⟩⟩
     · simp only [mem_iInter, mem_iUnion, exists_prop] at hx
       choose! W hWV hWφ hxW using hx
-      have hinj : InjOn W s := fun i hi j hj hij => by
-        rw [← hWφ i hi, ← hWφ j hj]
-        congr 1
+      have hinj : InjOn W s := fun i hi j hj hij => by grind
       refine eq_empty_iff_forall_notMem.1 (hV (W '' s) (image_subset_iff.2 hWV) ?_) x
         (forall_mem_image.2 hxW)
       rwa [hinj.ncard_image, ncard_coe_finset]
